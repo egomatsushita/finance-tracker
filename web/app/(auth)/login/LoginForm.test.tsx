@@ -50,7 +50,7 @@ describe('LoginForm', () => {
     await user.type(screen.getByLabelText('Password'), 'member')
     await user.click(screen.getByRole('button', { name: 'Sign in' }))
 
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/'))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
     expect(login).toHaveBeenCalledWith('member', 'member')
   })
 
@@ -102,7 +102,7 @@ describe('LoginForm', () => {
     expect(login).toHaveBeenCalledTimes(1)
 
     resolveLogin()
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/'))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
   })
 
   it('links to the signup page', () => {

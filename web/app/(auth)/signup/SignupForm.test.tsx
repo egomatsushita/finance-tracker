@@ -97,7 +97,7 @@ describe('SignupForm', () => {
     await user.type(screen.getByLabelText('Confirm password'), 'password123')
     await user.click(screen.getByRole('button', { name: 'Sign up' }))
 
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/'))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
     expect(signup).toHaveBeenCalledWith('newbie', 'newbie@example.com', 'password123')
   })
 
@@ -155,7 +155,7 @@ describe('SignupForm', () => {
     expect(signup).toHaveBeenCalledTimes(1)
 
     resolveSignup()
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/'))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
   })
 
   it('links back to the login page', () => {

@@ -40,7 +40,7 @@ export function SignupForm() {
     setFormError(null)
     try {
       await signup(values.username, values.email, values.password)
-      router.push('/')
+      router.push('/dashboard')
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         setFormError('Username or email already taken')

@@ -33,7 +33,7 @@ export function LoginForm() {
     setFormError(null)
     try {
       await login(values.username, values.password)
-      router.push('/')
+      router.push('/dashboard')
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         setFormError('Incorrect username or password')

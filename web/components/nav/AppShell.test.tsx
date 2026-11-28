@@ -38,7 +38,7 @@ function stubMatchMedia(initialMatches: boolean) {
 
 describe('AppShell', () => {
   beforeEach(() => {
-    usePathnameMock.mockReturnValue('/')
+    usePathnameMock.mockReturnValue('/dashboard')
     useAuthMock.mockReturnValue({ logout: vi.fn().mockResolvedValue(undefined) })
     vi.stubGlobal('location', { ...window.location, assign: vi.fn() })
   })
@@ -55,9 +55,9 @@ describe('AppShell', () => {
       </AppShell>,
     )
 
-    expect(screen.queryAllByRole('link', { name: 'Overview' })).toHaveLength(1)
+    expect(screen.queryAllByRole('link', { name: 'Dashboard' })).toHaveLength(1)
     await userEvent.click(screen.getByRole('button', { name: /navigation/i }))
-    expect(screen.queryAllByRole('link', { name: 'Overview' })).toHaveLength(2)
+    expect(screen.queryAllByRole('link', { name: 'Dashboard' })).toHaveLength(2)
   })
 
   it('closes the drawer when a nav link inside it is clicked', async () => {
@@ -69,11 +69,11 @@ describe('AppShell', () => {
     )
 
     await userEvent.click(screen.getByRole('button', { name: /navigation/i }))
-    expect(screen.queryAllByRole('link', { name: 'Overview' })).toHaveLength(2)
+    expect(screen.queryAllByRole('link', { name: 'Dashboard' })).toHaveLength(2)
 
-    const drawerLinks = screen.getAllByRole('link', { name: 'Overview' })
+    const drawerLinks = screen.getAllByRole('link', { name: 'Dashboard' })
     await userEvent.click(drawerLinks[1])
-    expect(screen.queryAllByRole('link', { name: 'Overview' })).toHaveLength(1)
+    expect(screen.queryAllByRole('link', { name: 'Dashboard' })).toHaveLength(1)
   })
 
   it('closes the drawer when the viewport crosses into desktop width', async () => {
@@ -85,12 +85,12 @@ describe('AppShell', () => {
     )
 
     await userEvent.click(screen.getByRole('button', { name: /navigation/i }))
-    expect(screen.queryAllByRole('link', { name: 'Overview' })).toHaveLength(2)
+    expect(screen.queryAllByRole('link', { name: 'Dashboard' })).toHaveLength(2)
 
     act(() => {
       media.fireChange(true)
     })
-    expect(screen.queryAllByRole('link', { name: 'Overview' })).toHaveLength(1)
+    expect(screen.queryAllByRole('link', { name: 'Dashboard' })).toHaveLength(1)
   })
 
   it('logs out and hard-navigates to /login when logout is clicked', async () => {
