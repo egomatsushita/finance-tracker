@@ -2,32 +2,31 @@
 
 import Link from 'next/link'
 import { useAuth } from '@/lib/auth'
-import styles from './landing.module.css'
 
 export function LandingHeader() {
   const { user } = useAuth()
 
   return (
-    <header className={styles.header}>
-      <Link href="/" className={styles.logo}>
-        Finance <span className={styles.logoAccent}>Tracker</span>
+    <header className="header">
+      <Link href="/" className="logo">
+        Finance <span className="logoAccent">Tracker</span>
       </Link>
-      <nav aria-label="Main" className={styles.nav}>
-        <a href="#features" className={styles.navLink}>
+      <nav aria-label="Main" className="nav">
+        <a href="#features" className="navLink">
           Features
         </a>
       </nav>
-      <div className={styles.authBlock}>
+      <div className="authBlock">
         {user ? (
-          <Link href="/dashboard" className={styles.btnPrimarySm}>
+          <Link href="/dashboard" className="btnPrimarySm">
             Go to dashboard
           </Link>
         ) : (
           <>
-            <Link href="/login" className={styles.loginLink}>
+            <Link href="/login" className="loginLink">
               Log in
             </Link>
-            <Link href="/signup" className={styles.btnPrimarySm}>
+            <Link href="/signup" className="btnPrimarySm">
               Sign up
             </Link>
           </>

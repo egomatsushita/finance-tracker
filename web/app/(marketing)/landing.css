@@ -1,8 +1,12 @@
 /*
  * Landing-only styles. Deliberately NOT Tailwind and NOT the app's semantic
- * tokens — a self-contained palette (design spec: finance-tracker-landing-spec.md)
- * scoped to the `.landing` wrapper, rendered light-only. Because nothing here
- * references app tokens, the root `.dark` class cannot recolour the landing.
+ * tokens — a self-contained palette (design spec: finance-tracker-landing-spec.md).
+ *
+ * This is a plain global stylesheet (the project's Turbopack config routes every
+ * *.css — including *.module.css — through @tailwindcss/turbopack, which strips
+ * CSS-module scoping, so modules don't work here). Every rule is scoped under the
+ * `.landing` wrapper so nothing leaks into the app, and because nothing references
+ * app tokens, the root `.dark` class can't recolour the landing — it stays light.
  */
 
 .landing {
@@ -29,21 +33,13 @@
 }
 
 /* Every amount, percentage, month label and step number. */
-.num {
+.landing .num {
   font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Shared content column: 1200px, centred, 24px side padding. */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-left: 24px;
-  padding-right: 24px;
-}
-
 /* ---- Header ---- */
-.header {
+.landing .header {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px 24px;
@@ -54,7 +50,7 @@
   flex-wrap: wrap;
 }
 
-.logo {
+.landing .logo {
   text-decoration: none;
   color: var(--navy);
   font-weight: 800;
@@ -62,34 +58,34 @@
   letter-spacing: -0.03em;
 }
 
-.logoAccent {
+.landing .logoAccent {
   color: var(--gold-logo);
 }
 
-.nav {
+.landing .nav {
   display: flex;
   gap: 28px;
   flex-wrap: wrap;
   font-size: 16px;
 }
 
-.navLink {
+.landing .navLink {
   color: var(--text-muted);
   text-decoration: none;
 }
 
-.navLink:hover {
+.landing .navLink:hover {
   color: var(--navy);
 }
 
-.authBlock {
+.landing .authBlock {
   display: flex;
   gap: 6px;
   align-items: center;
   min-height: 44px;
 }
 
-.loginLink {
+.landing .loginLink {
   color: var(--navy);
   text-decoration: none;
   font-size: 16px;
@@ -97,7 +93,7 @@
 }
 
 /* Small primary pill — header "Sign up" / "Go to dashboard". */
-.btnPrimarySm {
+.landing .btnPrimarySm {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -111,12 +107,12 @@
   border-radius: 999px;
 }
 
-.btnPrimarySm:hover {
+.landing .btnPrimarySm:hover {
   background: var(--green-hover);
 }
 
 /* Large pill — hero / final CTA "Start tracking free". */
-.btnPrimaryLg {
+.landing .btnPrimaryLg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -130,11 +126,11 @@
   border-radius: 999px;
 }
 
-.btnPrimaryLg:hover {
+.landing .btnPrimaryLg:hover {
   background: var(--green-hover);
 }
 
-.btnOutline {
+.landing .btnOutline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -150,13 +146,13 @@
 }
 
 /* ---- Hero ---- */
-.hero {
+.landing .hero {
   max-width: 1200px;
   margin: 0 auto;
   padding: 96px 24px 0;
 }
 
-.heroTitle {
+.landing .heroTitle {
   margin: 0;
   max-width: 1100px;
   font-size: clamp(52px, 7.5vw, 108px);
@@ -165,11 +161,11 @@
   font-weight: 800;
 }
 
-.heroTitleSub {
+.landing .heroTitleSub {
   color: var(--text-subtle);
 }
 
-.heroText {
+.landing .heroText {
   margin: 28px 0 0;
   max-width: 600px;
   font-size: 21px;
@@ -177,7 +173,7 @@
   color: var(--text-secondary);
 }
 
-.heroCtas {
+.landing .heroCtas {
   margin-top: 36px;
   display: flex;
   gap: 12px;
@@ -185,13 +181,13 @@
 }
 
 /* ---- Product preview ---- */
-.previewSection {
+.landing .previewSection {
   max-width: 1200px;
   margin: 72px auto 0;
   padding: 0 24px;
 }
 
-.previewCard {
+.landing .previewCard {
   border: 1px solid var(--border-strong);
   border-top-color: var(--border-top);
   border-radius: 16px;
@@ -200,12 +196,12 @@
   box-shadow: 0 40px 100px -40px rgba(15, 30, 51, 0.22);
 }
 
-.previewBody {
+.landing .previewBody {
   display: flex;
   flex-wrap: wrap;
 }
 
-.previewSidebar {
+.landing .previewSidebar {
   flex: 1 1 200px;
   border-right: 1px solid var(--border);
   padding: 20px 12px;
@@ -215,27 +211,27 @@
   font-size: 14px;
 }
 
-.previewSidebarLabel {
+.landing .previewSidebarLabel {
   padding: 0 10px 14px;
   font-size: 12px;
   color: var(--text-subtle);
   letter-spacing: 0.04em;
 }
 
-.navItem {
+.landing .navItem {
   padding: 9px 10px;
   border-radius: 8px;
   color: var(--text-muted);
 }
 
-.navItemActive {
+.landing .navItemActive {
   padding: 9px 10px;
   border-radius: 8px;
   color: var(--navy);
   background: var(--active-bg);
 }
 
-.previewMain {
+.landing .previewMain {
   flex: 999 1 560px;
   min-width: 0;
   padding: 24px;
@@ -244,7 +240,7 @@
   gap: 20px;
 }
 
-.previewHeader {
+.landing .previewHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -252,12 +248,12 @@
   flex-wrap: wrap;
 }
 
-.previewMonth {
+.landing .previewMonth {
   font-size: 20px;
   font-weight: 600;
 }
 
-.previewToggle {
+.landing .previewToggle {
   display: flex;
   gap: 4px;
   padding: 3px;
@@ -266,84 +262,84 @@
   font-size: 13px;
 }
 
-.toggleItem {
+.landing .toggleItem {
   padding: 6px 10px;
   color: var(--text-muted);
 }
 
-.toggleItemActive {
+.landing .toggleItemActive {
   padding: 6px 10px;
   border-radius: 6px;
   background: var(--border);
 }
 
-.kpiRow {
+.landing .kpiRow {
   display: flex;
   flex-wrap: wrap;
   border: 1px solid var(--border);
   border-radius: 12px;
 }
 
-.kpiCell {
+.landing .kpiCell {
   flex: 1 1 200px;
   padding: 18px 20px;
   border-right: 1px solid var(--border);
 }
 
-.kpiCell:last-child {
+.landing .kpiCell:last-child {
   border-right: none;
 }
 
-.kpiLabel {
+.landing .kpiLabel {
   font-size: 13px;
   color: var(--text-muted);
 }
 
-.kpiValue {
+.landing .kpiValue {
   font-size: 28px;
   margin-top: 6px;
 }
 
-.kpiValueGold {
+.landing .kpiValueGold {
   color: var(--gold-text);
 }
 
-.kpiDelta {
+.landing .kpiDelta {
   font-size: 12px;
   color: var(--text-muted);
   margin-top: 4px;
 }
 
-.kpiDeltaRed {
+.landing .kpiDeltaRed {
   color: var(--red);
 }
 
-.previewCharts {
+.landing .previewCharts {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
 }
 
-.netCard {
+.landing .netCard {
   flex: 3 1 420px;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
 }
 
-.netTitle {
+.landing .netTitle {
   font-size: 14px;
   color: var(--text-muted);
   margin-bottom: 12px;
 }
 
-.netChart {
+.landing .netChart {
   width: 100%;
   height: 170px;
   display: block;
 }
 
-.netAxis {
+.landing .netAxis {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
@@ -351,54 +347,54 @@
   margin-top: 8px;
 }
 
-.catCard {
+.landing .catCard {
   flex: 2 1 280px;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
 }
 
-.catTitle {
+.landing .catTitle {
   font-size: 14px;
   color: var(--text-muted);
   margin-bottom: 14px;
 }
 
-.catRow {
+.landing .catRow {
   margin-bottom: 12px;
 }
 
-.catRowHead {
+.landing .catRowHead {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
   margin-bottom: 6px;
 }
 
-.catAmount {
+.landing .catAmount {
   color: var(--text-secondary);
 }
 
-.catTrack {
+.landing .catTrack {
   height: 6px;
   border-radius: 3px;
   background: var(--border);
 }
 
-.catFill {
+.landing .catFill {
   height: 100%;
   border-radius: 3px;
   background: var(--red);
 }
 
 /* ---- Features ---- */
-.featuresSection {
+.landing .featuresSection {
   max-width: 1200px;
   margin: 0 auto;
   padding: 144px 24px 0;
 }
 
-.featuresTitle {
+.landing .featuresTitle {
   margin: 0;
   max-width: 900px;
   font-size: clamp(36px, 5vw, 64px);
@@ -407,11 +403,11 @@
   font-weight: 800;
 }
 
-.h2Sub {
+.landing .h2Sub {
   color: var(--text-subtle);
 }
 
-.featuresRow {
+.landing .featuresRow {
   margin-top: 56px;
   display: flex;
   flex-wrap: wrap;
@@ -419,64 +415,64 @@
   border-bottom: 1.5px solid var(--navy);
 }
 
-.featureCol {
+.landing .featureCol {
   flex: 1 1 320px;
   padding: 36px 32px 36px 0;
   margin-right: 32px;
   border-right: 1.5px solid var(--navy);
 }
 
-.featureColLast {
+.landing .featureColLast {
   flex: 1 1 320px;
   padding: 36px 0;
 }
 
-.stepLabel {
+.landing .stepLabel {
   font-size: 14px;
   color: var(--gold-text);
 }
 
-.featureTitle {
+.landing .featureTitle {
   margin: 14px 0 8px;
   font-size: 28px;
   letter-spacing: -0.02em;
   font-weight: 600;
 }
 
-.featureText {
+.landing .featureText {
   margin: 0;
   color: var(--text-secondary);
   line-height: 1.55;
   font-size: 18px;
 }
 
-.txList {
+.landing .txList {
   margin-top: 28px;
   border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 13px;
 }
 
-.txRow {
+.landing .txRow {
   display: flex;
   justify-content: space-between;
   padding: 12px 14px;
   border-bottom: 1px solid var(--row-divider);
 }
 
-.txRow:last-child {
+.landing .txRow:last-child {
   border-bottom: none;
 }
 
-.txCat {
+.landing .txCat {
   color: var(--text-subtle);
 }
 
-.txAmountIncome {
+.landing .txAmountIncome {
   color: var(--green);
 }
 
-.barsChart {
+.landing .barsChart {
   margin-top: 28px;
   display: flex;
   align-items: flex-end;
@@ -484,7 +480,7 @@
   height: 110px;
 }
 
-.barGroup {
+.landing .barGroup {
   flex: 1;
   display: flex;
   align-items: flex-end;
@@ -492,45 +488,45 @@
   height: 100%;
 }
 
-.barInc {
+.landing .barInc {
   flex: 1;
   background: var(--green);
   border-radius: 3px 3px 0 0;
 }
 
-.barExp {
+.landing .barExp {
   flex: 1;
   background: var(--red);
   border-radius: 3px 3px 0 0;
 }
 
-.shareList {
+.landing .shareList {
   margin-top: 28px;
   font-size: 13px;
   line-height: 2.1;
   color: var(--text-secondary);
 }
 
-.shareRow {
+.landing .shareRow {
   display: flex;
   justify-content: space-between;
 }
 
-.shareRowMuted {
+.landing .shareRowMuted {
   display: flex;
   justify-content: space-between;
   color: var(--text-subtle);
 }
 
 /* ---- Final CTA ---- */
-.finalCta {
+.landing .finalCta {
   max-width: 1200px;
   margin: 0 auto;
   padding: 160px 24px 144px;
   text-align: center;
 }
 
-.finalCtaTitle {
+.landing .finalCtaTitle {
   margin: 0;
   font-size: clamp(44px, 7vw, 104px);
   line-height: 0.95;
@@ -538,16 +534,16 @@
   font-weight: 800;
 }
 
-.finalCtaBtn {
+.landing .finalCtaBtn {
   margin-top: 36px;
 }
 
 /* ---- Footer ---- */
-.footer {
+.landing .footer {
   border-top: 1.5px solid var(--navy);
 }
 
-.footerInner {
+.landing .footerInner {
   max-width: 1200px;
   margin: 0 auto;
   padding: 28px 24px;

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Bricolage_Grotesque, DM_Mono } from 'next/font/google'
-import styles from './landing.module.css'
+import './landing.css'
 
 // Fonts scoped to the marketing route only — the app elsewhere uses IBM Plex
 // (root layout). These variables are applied on the landing wrapper below, so
@@ -22,6 +22,6 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
   // The landing is a deliberate styling island: its own palette (not the app's
   // semantic tokens) and light-only, so the root `.dark` class can't recolour it.
   return (
-    <div className={`${bricolage.variable} ${dmMono.variable} ${styles.landing}`}>{children}</div>
+    <div className={`${bricolage.variable} ${dmMono.variable} landing`}>{children}</div>
   )
 }
