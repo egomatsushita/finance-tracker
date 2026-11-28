@@ -1,0 +1,35 @@
+/*
+ * Landing-only styles. Deliberately NOT Tailwind and NOT the app's semantic
+ * tokens — a self-contained palette (design spec: finance-tracker-landing-spec.md)
+ * scoped to the `.landing` wrapper, rendered light-only. Because nothing here
+ * references app tokens, the root `.dark` class cannot recolour the landing.
+ */
+
+.landing {
+  --navy: #0f1e33;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+  --text-subtle: #71717a;
+  --green: #0b6b57;
+  --green-hover: #08503f;
+  --gold-logo: #a8771f;
+  --gold-text: #8a6216;
+  --gold-fill: rgba(168, 119, 31, 0.12);
+  --red: #b4463f;
+  --border: rgba(15, 30, 51, 0.1);
+  --border-strong: rgba(15, 30, 51, 0.12);
+  --border-top: rgba(15, 30, 51, 0.22);
+  --row-divider: rgba(15, 30, 51, 0.08);
+  --active-bg: rgba(15, 30, 51, 0.06);
+
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--navy);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+/* Every amount, percentage, month label and step number. */
+.num {
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
