@@ -114,3 +114,447 @@
 .btnPrimarySm:hover {
   background: var(--green-hover);
 }
+
+/* Large pill — hero / final CTA "Start tracking free". */
+.btnPrimaryLg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: var(--green);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 16px 26px;
+  border-radius: 999px;
+}
+
+.btnPrimaryLg:hover {
+  background: var(--green-hover);
+}
+
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: transparent;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 14.5px 24.5px;
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+}
+
+/* ---- Hero ---- */
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px 24px 0;
+}
+
+.heroTitle {
+  margin: 0;
+  max-width: 1100px;
+  font-size: clamp(52px, 7.5vw, 108px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+}
+
+.heroTitleSub {
+  color: var(--text-subtle);
+}
+
+.heroText {
+  margin: 28px 0 0;
+  max-width: 600px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.heroCtas {
+  margin-top: 36px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---- Product preview ---- */
+.previewSection {
+  max-width: 1200px;
+  margin: 72px auto 0;
+  padding: 0 24px;
+}
+
+.previewCard {
+  border: 1px solid var(--border-strong);
+  border-top-color: var(--border-top);
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -40px rgba(15, 30, 51, 0.22);
+}
+
+.previewBody {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.previewSidebar {
+  flex: 1 1 200px;
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.previewSidebarLabel {
+  padding: 0 10px 14px;
+  font-size: 12px;
+  color: var(--text-subtle);
+  letter-spacing: 0.04em;
+}
+
+.navItem {
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.navItemActive {
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--navy);
+  background: var(--active-bg);
+}
+
+.previewMain {
+  flex: 999 1 560px;
+  min-width: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.previewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.previewMonth {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.previewToggle {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.toggleItem {
+  padding: 6px 10px;
+  color: var(--text-muted);
+}
+
+.toggleItemActive {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--border);
+}
+
+.kpiRow {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.kpiCell {
+  flex: 1 1 200px;
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+}
+
+.kpiCell:last-child {
+  border-right: none;
+}
+
+.kpiLabel {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.kpiValue {
+  font-size: 28px;
+  margin-top: 6px;
+}
+
+.kpiValueGold {
+  color: var(--gold-text);
+}
+
+.kpiDelta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.kpiDeltaRed {
+  color: var(--red);
+}
+
+.previewCharts {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.netCard {
+  flex: 3 1 420px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.netTitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.netChart {
+  width: 100%;
+  height: 170px;
+  display: block;
+}
+
+.netAxis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-subtle);
+  margin-top: 8px;
+}
+
+.catCard {
+  flex: 2 1 280px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.catTitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.catRow {
+  margin-bottom: 12px;
+}
+
+.catRowHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.catAmount {
+  color: var(--text-secondary);
+}
+
+.catTrack {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+}
+
+.catFill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--red);
+}
+
+/* ---- Features ---- */
+.featuresSection {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 144px 24px 0;
+}
+
+.featuresTitle {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.h2Sub {
+  color: var(--text-subtle);
+}
+
+.featuresRow {
+  margin-top: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1.5px solid var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+}
+
+.featureCol {
+  flex: 1 1 320px;
+  padding: 36px 32px 36px 0;
+  margin-right: 32px;
+  border-right: 1.5px solid var(--navy);
+}
+
+.featureColLast {
+  flex: 1 1 320px;
+  padding: 36px 0;
+}
+
+.stepLabel {
+  font-size: 14px;
+  color: var(--gold-text);
+}
+
+.featureTitle {
+  margin: 14px 0 8px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.featureText {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  font-size: 18px;
+}
+
+.txList {
+  margin-top: 28px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.txRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--row-divider);
+}
+
+.txRow:last-child {
+  border-bottom: none;
+}
+
+.txCat {
+  color: var(--text-subtle);
+}
+
+.txAmountIncome {
+  color: var(--green);
+}
+
+.barsChart {
+  margin-top: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 110px;
+}
+
+.barGroup {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 100%;
+}
+
+.barInc {
+  flex: 1;
+  background: var(--green);
+  border-radius: 3px 3px 0 0;
+}
+
+.barExp {
+  flex: 1;
+  background: var(--red);
+  border-radius: 3px 3px 0 0;
+}
+
+.shareList {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 2.1;
+  color: var(--text-secondary);
+}
+
+.shareRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.shareRowMuted {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-subtle);
+}
+
+/* ---- Final CTA ---- */
+.finalCta {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 160px 24px 144px;
+  text-align: center;
+}
+
+.finalCtaTitle {
+  margin: 0;
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+}
+
+.finalCtaBtn {
+  margin-top: 36px;
+}
+
+/* ---- Footer ---- */
+.footer {
+  border-top: 1.5px solid var(--navy);
+}
+
+.footerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  color: var(--navy);
+}
