@@ -33,3 +33,84 @@
   font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
+
+/* Shared content column: 1200px, centred, 24px side padding. */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* ---- Header ---- */
+.header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.logoAccent {
+  color: var(--gold-logo);
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+
+.navLink {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--navy);
+}
+
+.authBlock {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+}
+
+.loginLink {
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 16px;
+  padding: 12px 14px;
+}
+
+/* Small primary pill — header "Sign up" / "Go to dashboard". */
+.btnPrimarySm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: var(--green);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 999px;
+}
+
+.btnPrimarySm:hover {
+  background: var(--green-hover);
+}

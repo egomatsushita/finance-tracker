@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LandingHeader } from './LandingHeader'
 
 // Renders a client, auth-aware header (useAuth) under cacheComponents, so it
 // can't produce a statically-verifiable instant shell — same reason the gated
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
 }
 
 export default function LandingPage() {
-  return <main>Finance Tracker</main>
+  return (
+    <>
+      <LandingHeader />
+      <main>Finance Tracker</main>
+    </>
+  )
 }
