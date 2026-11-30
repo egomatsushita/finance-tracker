@@ -42,9 +42,12 @@ describe('app token contrast (light)', () => {
     ['muted-text on surface', 'muted-text', 'surface', AA_TEXT],
     ['income on ground', 'income', 'ground', AA_TEXT],
     ['income on surface', 'income', 'surface', AA_TEXT],
+    ['expense on ground', 'expense', 'ground', AA_TEXT],
     ['expense on surface', 'expense', 'surface', AA_TEXT],
     ['brand on ground', 'brand', 'ground', AA_TEXT],
     ['brand on surface', 'brand', 'surface', AA_TEXT],
+    ['focus-ring on ground', 'focus-ring', 'ground', AA_UI],
+    ['focus-ring on surface', 'focus-ring', 'surface', AA_UI],
   ])('%s meets AA', (_label, fg, bg, min) => {
     expect(contrastRatio(light[fg], light[bg])).toBeGreaterThanOrEqual(min)
   })
@@ -56,6 +59,10 @@ describe('app token contrast (light)', () => {
 
   it('white text on brand-solid (primary button) meets AA text contrast', () => {
     expect(contrastRatio('#ffffff', light['brand-solid'])).toBeGreaterThanOrEqual(AA_TEXT)
+  })
+
+  it('focus-ring meets AA against the landing page background (the global stylesheet reaches .landing too)', () => {
+    expect(contrastRatio(light['focus-ring'], '#ffffff')).toBeGreaterThanOrEqual(AA_UI)
   })
 })
 
@@ -71,6 +78,8 @@ describe('app token contrast (dark)', () => {
     ['expense on surface', 'expense', 'surface', AA_TEXT],
     ['brand on ground', 'brand', 'ground', AA_TEXT],
     ['brand on surface', 'brand', 'surface', AA_TEXT],
+    ['focus-ring on ground', 'focus-ring', 'ground', AA_UI],
+    ['focus-ring on surface', 'focus-ring', 'surface', AA_UI],
   ])('%s meets AA', (_label, fg, bg, min) => {
     expect(contrastRatio(dark[fg], dark[bg])).toBeGreaterThanOrEqual(min)
   })
