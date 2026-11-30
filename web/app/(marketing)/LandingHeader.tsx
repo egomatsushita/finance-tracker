@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { Wordmark } from '@/components/ui/Wordmark'
 import { useAuth } from '@/lib/auth'
 
 export function LandingHeader() {
@@ -8,9 +9,7 @@ export function LandingHeader() {
 
   return (
     <header className="header">
-      <Link href="/" className="logo">
-        Finance <span className="logoAccent">Tracker</span>
-      </Link>
+      <Wordmark href="/" className="logo" accentClassName="logoAccent" />
       <nav aria-label="Main" className="nav">
         <a href="#features" className="navLink">
           Features
