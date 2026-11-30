@@ -14,14 +14,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     try {
       await logout()
     } catch {
-      // Whatever the cause, still send the user to the public landing rather
-      // than leaving them stuck on a broken authed page.
+      // Still navigate away even if the logout call fails.
     }
-    // A deliberate logout returns to the public landing (the logged-out front
-    // door), not the bare login form — that's reserved for forced session
-    // expiry (lib/api.ts's handleUnauthorized). Hard navigation, not
-    // router.replace(): a full reload tears down the authed React tree and
-    // query cache so no stale user state survives into the logged-out view.
+    // Deliberate logout goes to the landing, not /login (reserved for forced
+    // session expiry — lib/api.ts's handleUnauthorized). Hard navigation so
+    // the authed React tree and query cache don't survive into the logged-out view.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign('/')
   }, [logout])

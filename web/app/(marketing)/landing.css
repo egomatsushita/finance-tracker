@@ -1,12 +1,10 @@
 /*
- * Landing-only styles. Deliberately NOT Tailwind and NOT the app's semantic
- * tokens — a self-contained palette (design spec: finance-tracker-landing-spec.md).
- *
- * This is a plain global stylesheet (the project's Turbopack config routes every
- * *.css — including *.module.css — through @tailwindcss/turbopack, which strips
- * CSS-module scoping, so modules don't work here). Every rule is scoped under the
- * `.landing` wrapper so nothing leaks into the app, and because nothing references
- * app tokens, the root `.dark` class can't recolour the landing — it stays light.
+ * Plain global CSS, not a CSS Module or Tailwind: this project's Turbopack
+ * config routes every *.css through @tailwindcss/turbopack, which strips
+ * CSS-module scoping, so .module.css files don't actually scope here. Every
+ * rule below is hand-scoped under `.landing` instead — a self-contained
+ * palette (see finance-tracker-landing-spec.md), immune to the app's tokens
+ * and its root `.dark` class.
  */
 
 .landing {
@@ -29,23 +27,16 @@
   min-height: 100vh;
   background: #ffffff;
   color: var(--navy);
-  /* One type system across the product: body/UI text reuses the app's IBM
-     Plex Sans (inherited from the root layout's <html> variable) so the
-     landing doesn't read as a different site. Bricolage is reserved for the
-     three big display headlines below. */
+  /* --font-ibm-sans / --font-ibm-mono come from the root layout's <html>; see layout.tsx. */
   font-family: var(--font-ibm-sans), system-ui, sans-serif;
 }
 
-/* Every amount, percentage, month label and step number — same mono as the
-   rest of the product, not a separate landing-only font. */
 .landing .num {
   font-family: var(--font-ibm-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* The landing's one deliberate display exception: the hero headline and the
-   two section headlines. Everything else (logo, nav, buttons, feature
-   titles, paragraphs, footer) stays on the body font above. */
+/* The one deliberate display exception — see layout.tsx. */
 .landing .heroTitle,
 .landing .featuresTitle,
 .landing .finalCtaTitle {
@@ -106,7 +97,6 @@
   padding: 12px 14px;
 }
 
-/* Small primary pill — header "Sign up" / "Go to dashboard". */
 .landing .btnPrimarySm {
   display: inline-flex;
   align-items: center;
@@ -125,7 +115,6 @@
   background: var(--green-hover);
 }
 
-/* Large pill — hero / final CTA "Start tracking free". */
 .landing .btnPrimaryLg {
   display: inline-flex;
   align-items: center;
