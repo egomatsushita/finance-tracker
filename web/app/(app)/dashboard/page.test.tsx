@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import type { Transaction, TransactionSummary } from '@/lib/types'
-import Home from './page'
+import DashboardPage from './page'
 
 const { useTransactionSummaryMock, useRecentTransactionsMock } = vi.hoisted(() => ({
   useTransactionSummaryMock: vi.fn(),
@@ -59,7 +59,7 @@ describe('Overview page', () => {
     useTransactionSummaryMock.mockReturnValue({ isLoading: true, isError: false, data: undefined })
     useRecentTransactionsMock.mockReturnValue({ isLoading: true, isError: false, data: undefined })
 
-    render(<Home />)
+    render(<DashboardPage />)
 
     expect(screen.getByRole('status', { name: 'Loading' })).toBeInTheDocument()
     expect(screen.queryByText('Net')).not.toBeInTheDocument()
@@ -73,7 +73,7 @@ describe('Overview page', () => {
       data: recentTransactions,
     })
 
-    render(<Home />)
+    render(<DashboardPage />)
 
     expect(screen.getByText('Net')).toBeInTheDocument()
     expect(screen.getByText('$900.00')).toBeInTheDocument()
@@ -106,7 +106,7 @@ describe('Overview page', () => {
     })
     useRecentTransactionsMock.mockReturnValue({ isLoading: false, isError: false, data: [] })
 
-    render(<Home />)
+    render(<DashboardPage />)
 
     expect(screen.getByText(/no transactions yet/i)).toBeInTheDocument()
   })
@@ -119,7 +119,7 @@ describe('Overview page', () => {
       data: [recentTransactions[0]],
     })
 
-    render(<Home />)
+    render(<DashboardPage />)
 
     expect(screen.getAllByText(/Groceries|Salary/)).toHaveLength(1)
   })

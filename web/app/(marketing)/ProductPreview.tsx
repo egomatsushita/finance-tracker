@@ -11,7 +11,8 @@ import {
 export function ProductPreview() {
   return (
     <section aria-label="Product preview" className="previewSection">
-      <div className="previewCard">
+      {/* Illustration only — hide the fake dashboard's controls from screen readers. */}
+      <div className="previewCard" aria-hidden="true">
         <div className="previewBody">
           <aside className="previewSidebar">
             <div className="previewSidebarLabel">WORKSPACE</div>

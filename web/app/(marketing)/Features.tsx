@@ -1,6 +1,8 @@
 import { CATEGORY_SHARES, FEATURES, INCOME_EXPENSE_BARS, SAMPLE_TRANSACTIONS } from './landingData'
 
 export function Features() {
+  const [track, analyze, overview] = FEATURES
+
   return (
     <section id="features" className="featuresSection">
       <h2 className="featuresTitle">
@@ -10,8 +12,8 @@ export function Features() {
       </h2>
       <div className="featuresRow">
         <div className="featureCol">
-          <div className="num stepLabel">{FEATURES[0].step}</div>
-          <h3 className="featureTitle">{FEATURES[0].title}</h3>
+          <div className="num stepLabel">{track.step}</div>
+          <h3 className="featureTitle">{track.title}</h3>
           <p className="featureText">
             Log an entry, pick a category, done. Every amount lands where it belongs.
           </p>
@@ -27,8 +29,8 @@ export function Features() {
           </div>
         </div>
         <div className="featureCol">
-          <div className="num stepLabel">{FEATURES[1].step}</div>
-          <h3 className="featureTitle">{FEATURES[1].title}</h3>
+          <div className="num stepLabel">{analyze.step}</div>
+          <h3 className="featureTitle">{analyze.title}</h3>
           <p className="featureText">
             Totals and month-over-month change, calculated for you.
           </p>
@@ -42,8 +44,8 @@ export function Features() {
           </div>
         </div>
         <div className="featureColLast">
-          <div className="num stepLabel">{FEATURES[2].step}</div>
-          <h3 className="featureTitle">{FEATURES[2].title}</h3>
+          <div className="num stepLabel">{overview.step}</div>
+          <h3 className="featureTitle">{overview.title}</h3>
           <p className="featureText">See which categories grew, and by how much.</p>
           <div className="num shareList">
             {CATEGORY_SHARES.map((share) => (

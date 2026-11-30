@@ -7,3 +7,4 @@
 - [Web frontend patterns (FT-35/36/39/40/43)](project_web_frontend_patterns.md) — cookie-based auth (FT-43); FT-40 Profile page + Toast, prior gaps now fixed
 - [FT-38 Overview page](project_ft38_overview_page.md) — sort_dir param, category shrink, seed migration, recharts dashboard; all minor, no blockers
 - [PUT /users session reissue fix](project_user_update_session_reissue.md) — fixes self-rename logout but introduces JWT/cookie expiry mismatch + router-to-router import
+- [FT-47 landing page](project_ft47_landing_page.md) — CSS Modules don't scope here (Turbopack strips it); plain global CSS manually prefixed `.landing` is the working pattern; clean route relocation
