@@ -28,16 +28,11 @@ const light = extractVars(extractBlock(globalsCss, ':root'))
 const dark = extractVars(extractBlock(globalsCss, '.dark'))
 const landing = extractVars(extractBlock(landingCss, '.landing'))
 
-// --brand-solid falls back to var(--brand) in :root, so the regex above
-// (hex literals only) never captures it there — resolve the reference.
+// :root's --brand-solid is a var() reference, not a hex literal, so the regex above misses it.
 light['brand-solid'] ??= light.brand
 
-// --muted-border is used only as decorative/reinforcing dividers (card
-// borders, table row dividers, input outlines) — in every real usage,
-// background-color differences or spacing already convey the boundary, so
-// it is never the *sole* means of perceiving structure. WCAG 1.4.11 applies
-// to boundaries a user needs to identify a component; that's not this
-// token's job here, so it's exempt from the 3:1 non-text requirement.
+// --muted-border is exempt from the 3:1 non-text check: every real usage is a
+// decorative divider where background color or spacing already marks the boundary.
 
 describe('app token contrast (light)', () => {
   it.each([
