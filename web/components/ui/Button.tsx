@@ -7,7 +7,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const variantClasses = {
-  primary: 'bg-brand text-white',
+  primary: 'bg-brand-solid text-white',
   secondary: 'border border-muted-border bg-surface text-ink',
 }
 

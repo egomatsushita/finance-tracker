@@ -99,7 +99,7 @@ export function SignupForm() {
         </Card>
         <p className="mt-4 text-center text-sm text-muted-text">
           Already have an account?{' '}
-          <Link href="/login" className="text-highlight underline">
+          <Link href="/login" className="text-brand underline">
             Log in
           </Link>
         </p>
