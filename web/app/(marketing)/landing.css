@@ -29,13 +29,27 @@
   min-height: 100vh;
   background: #ffffff;
   color: var(--navy);
-  font-family: var(--font-bricolage), system-ui, sans-serif;
+  /* One type system across the product: body/UI text reuses the app's IBM
+     Plex Sans (inherited from the root layout's <html> variable) so the
+     landing doesn't read as a different site. Bricolage is reserved for the
+     three big display headlines below. */
+  font-family: var(--font-ibm-sans), system-ui, sans-serif;
 }
 
-/* Every amount, percentage, month label and step number. */
+/* Every amount, percentage, month label and step number — same mono as the
+   rest of the product, not a separate landing-only font. */
 .landing .num {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-family: var(--font-ibm-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+/* The landing's one deliberate display exception: the hero headline and the
+   two section headlines. Everything else (logo, nav, buttons, feature
+   titles, paragraphs, footer) stays on the body font above. */
+.landing .heroTitle,
+.landing .featuresTitle,
+.landing .finalCtaTitle {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
 }
 
 /* ---- Header ---- */
