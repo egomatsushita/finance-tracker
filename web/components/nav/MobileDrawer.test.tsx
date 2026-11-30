@@ -9,17 +9,17 @@ import { MobileDrawer } from './MobileDrawer'
 
 describe('MobileDrawer', () => {
   beforeEach(() => {
-    usePathnameMock.mockReturnValue('/')
+    usePathnameMock.mockReturnValue('/dashboard')
   })
 
   it('renders nothing when closed', () => {
     render(<MobileDrawer isOpen={false} onClose={vi.fn()} onLogout={vi.fn()} />)
-    expect(screen.queryByRole('link', { name: 'Overview' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Dashboard' })).not.toBeInTheDocument()
   })
 
   it('renders nav links when open', () => {
     render(<MobileDrawer isOpen={true} onClose={vi.fn()} onLogout={vi.fn()} />)
-    expect(screen.getByRole('link', { name: 'Overview' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Transactions' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Profile' })).toBeInTheDocument()
   })
@@ -28,7 +28,7 @@ describe('MobileDrawer', () => {
     const onClose = vi.fn()
     render(<MobileDrawer isOpen={true} onClose={onClose} onLogout={vi.fn()} />)
 
-    await userEvent.click(screen.getByRole('link', { name: 'Overview' }))
+    await userEvent.click(screen.getByRole('link', { name: 'Dashboard' }))
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 

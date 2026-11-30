@@ -26,7 +26,7 @@ describe('AuthLayout', () => {
     expect(replace).not.toHaveBeenCalled()
   })
 
-  it('redirects to / when loaded with an authenticated user', () => {
+  it('redirects to /dashboard when loaded with an authenticated user', () => {
     useAuthMock.mockReturnValue({
       user: { id: '1', username: 'member', email: 'm@example.com', is_active: true },
       loading: false,
@@ -37,7 +37,7 @@ describe('AuthLayout', () => {
       </AuthLayout>,
     )
 
-    expect(replace).toHaveBeenCalledWith('/')
+    expect(replace).toHaveBeenCalledWith('/dashboard')
     expect(screen.queryByText('child')).not.toBeInTheDocument()
   })
 

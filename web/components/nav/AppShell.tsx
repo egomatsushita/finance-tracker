@@ -14,16 +14,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     try {
       await logout()
     } catch {
-      // Whatever the cause, still send the user to /login rather than
-      // leaving them stuck on a broken authed page.
+      // Still navigate away even if the logout call fails.
     }
-    // Hard navigation, not router.replace(): the login page is otherwise
-    // reused from the Next.js router cache (same component instance, not
-    // remounted), so react-hook-form's inputs keep whatever was last typed
-    // in them. A full reload guarantees a clean login form, same as the
-    // session-expiry redirect in lib/api.ts's handleUnauthorized().
+    // Deliberate logout goes to the landing, not /login (reserved for forced
+    // session expiry — lib/api.ts's handleUnauthorized). Hard navigation so
+    // the authed React tree and query cache don't survive into the logged-out view.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign('/login')
+    window.location.assign('/')
   }, [logout])
 
   useEffect(() => {

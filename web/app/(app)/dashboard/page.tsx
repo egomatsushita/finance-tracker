@@ -5,6 +5,6 @@ import { OverviewClient } from './OverviewClient'
 // so it can never produce a statically-verifiable instant shell.
 export const instant = false
 
-export default function Home() {
+export default function DashboardPage() {
   return <OverviewClient />
 }

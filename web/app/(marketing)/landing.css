@@ -1,0 +1,595 @@
+/*
+ * Plain global CSS, not a CSS Module or Tailwind: this project's Turbopack
+ * config routes every *.css through @tailwindcss/turbopack, which strips
+ * CSS-module scoping, so .module.css files don't actually scope here. Every
+ * rule below is hand-scoped under `.landing` instead — a self-contained
+ * palette (see finance-tracker-landing-spec.md), immune to the app's tokens
+ * and its root `.dark` class.
+ */
+
+.landing {
+  --navy: #0f1e33;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+  --text-subtle: #71717a;
+  --green: #0b6b57;
+  --green-hover: #08503f;
+  --gold-logo: #a8771f;
+  --gold-text: #8a6216;
+  --gold-fill: rgba(168, 119, 31, 0.12);
+  --red: #b4463f;
+  --border: rgba(15, 30, 51, 0.1);
+  --border-strong: rgba(15, 30, 51, 0.12);
+  --border-top: rgba(15, 30, 51, 0.22);
+  --row-divider: rgba(15, 30, 51, 0.08);
+  --active-bg: rgba(15, 30, 51, 0.06);
+
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--navy);
+  /* --font-ibm-sans / --font-ibm-mono come from the root layout's <html>; see layout.tsx. */
+  font-family: var(--font-ibm-sans), system-ui, sans-serif;
+}
+
+.landing .num {
+  font-family: var(--font-ibm-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one deliberate display exception — see layout.tsx. */
+.landing .heroTitle,
+.landing .featuresTitle,
+.landing .finalCtaTitle {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+/* ---- Header ---- */
+.landing .header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.landing .logo {
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.landing .logoAccent {
+  color: var(--gold-logo);
+}
+
+.landing .nav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+
+.landing .navLink {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.landing .navLink:hover {
+  color: var(--navy);
+}
+
+.landing .authBlock {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+}
+
+.landing .loginLink {
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 16px;
+  padding: 12px 14px;
+}
+
+.landing .btnPrimarySm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: var(--green);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 999px;
+}
+
+.landing .btnPrimarySm:hover {
+  background: var(--green-hover);
+}
+
+.landing .btnPrimaryLg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: var(--green);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 16px 26px;
+  border-radius: 999px;
+}
+
+.landing .btnPrimaryLg:hover {
+  background: var(--green-hover);
+}
+
+.landing .btnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: transparent;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 14.5px 24.5px;
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+}
+
+/* ---- Hero ---- */
+.landing .hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 24px 0;
+}
+
+.landing .heroTitle {
+  margin: 0;
+  max-width: 1100px;
+  font-size: clamp(44px, 6vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+}
+
+.landing .heroTitleSub {
+  color: var(--text-subtle);
+}
+
+.landing .heroText {
+  margin: 28px 0 0;
+  max-width: 600px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.landing .heroCtas {
+  margin-top: 36px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---- Product preview ---- */
+.landing .previewSection {
+  max-width: 1200px;
+  margin: 56px auto 0;
+  padding: 0 24px;
+}
+
+.landing .previewCard {
+  border: 1px solid var(--border-strong);
+  border-top-color: var(--border-top);
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -40px rgba(15, 30, 51, 0.22);
+}
+
+.landing .previewBody {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.landing .previewSidebar {
+  flex: 1 1 200px;
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.landing .previewSidebarLabel {
+  padding: 0 10px 14px;
+  font-size: 12px;
+  color: var(--text-subtle);
+  letter-spacing: 0.04em;
+}
+
+.landing .navItem {
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.landing .navItemActive {
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--navy);
+  background: var(--active-bg);
+}
+
+.landing .previewMain {
+  flex: 999 1 560px;
+  min-width: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.landing .previewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.landing .previewMonth {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.landing .previewToggle {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.landing .toggleItem,
+.landing .toggleItemActive {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.landing .toggleItem {
+  background: none;
+  color: var(--text-muted);
+}
+
+.landing .toggleItem:hover {
+  color: var(--navy);
+}
+
+.landing .toggleItemActive {
+  background: var(--border);
+  color: var(--navy);
+}
+
+.landing .kpiRow {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.landing .kpiCell {
+  flex: 1 1 200px;
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+}
+
+.landing .kpiCell:last-child {
+  border-right: none;
+}
+
+.landing .kpiLabel {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.landing .kpiValue {
+  font-size: 28px;
+  margin-top: 6px;
+}
+
+.landing .kpiValueGold {
+  color: var(--gold-text);
+}
+
+.landing .kpiDelta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.landing .kpiDeltaRed {
+  color: var(--red);
+}
+
+.landing .previewCharts {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.landing .netCard {
+  flex: 3 1 420px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.landing .netTitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.landing .netChart {
+  width: 100%;
+  height: 170px;
+  display: block;
+}
+
+.landing .netAxis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-subtle);
+  margin-top: 8px;
+}
+
+.landing .catCard {
+  flex: 2 1 280px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.landing .catTitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.landing .catRow {
+  margin-bottom: 12px;
+}
+
+.landing .catRowHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.landing .catAmount {
+  color: var(--text-secondary);
+}
+
+.landing .catTrack {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+}
+
+/* Neutral bars — these are spend magnitudes, not warnings. Red is reserved
+   for negative changes (e.g. the expenses KPI delta). */
+.landing .catFill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--navy);
+}
+
+/* ---- Features ---- */
+.landing .featuresSection {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 144px 24px 0;
+}
+
+.landing .featuresTitle {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.landing .h2Sub {
+  color: var(--text-subtle);
+}
+
+.landing .featuresRow {
+  margin-top: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1.5px solid var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+}
+
+.landing .featureCol {
+  flex: 1 1 320px;
+  padding: 36px 32px 36px 0;
+  margin-right: 32px;
+  border-right: 1.5px solid var(--navy);
+}
+
+.landing .featureColLast {
+  flex: 1 1 320px;
+  padding: 36px 0;
+}
+
+.landing .stepLabel {
+  font-size: 14px;
+  color: var(--gold-text);
+}
+
+.landing .featureTitle {
+  margin: 14px 0 8px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.landing .featureText {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  font-size: 18px;
+}
+
+.landing .txList {
+  margin-top: 28px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.landing .txRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--row-divider);
+}
+
+.landing .txRow:last-child {
+  border-bottom: none;
+}
+
+.landing .txCat {
+  color: var(--text-subtle);
+}
+
+.landing .txAmountIncome {
+  color: var(--green);
+}
+
+.landing .barsChart {
+  margin-top: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 110px;
+}
+
+.landing .barGroup {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 100%;
+}
+
+.landing .barInc {
+  flex: 1;
+  background: var(--green);
+  border-radius: 3px 3px 0 0;
+}
+
+.landing .barExp {
+  flex: 1;
+  background: var(--red);
+  border-radius: 3px 3px 0 0;
+}
+
+.landing .shareList {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 2.1;
+  color: var(--text-secondary);
+}
+
+.landing .shareRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.landing .shareRowMuted {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-subtle);
+}
+
+/* ---- Final CTA ---- */
+.landing .finalCta {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 160px 24px 144px;
+  text-align: center;
+}
+
+.landing .finalCtaTitle {
+  margin: 0;
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+}
+
+.landing .finalCtaBtn {
+  margin-top: 36px;
+}
+
+.landing .finalCtaNote {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--text-subtle);
+}
+
+/* ---- Footer ---- */
+.landing .footer {
+  border-top: 1.5px solid var(--navy);
+}
+
+.landing .footerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.landing .footerNav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.landing .footerLink {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.landing .footerLink:hover {
+  color: var(--navy);
+}

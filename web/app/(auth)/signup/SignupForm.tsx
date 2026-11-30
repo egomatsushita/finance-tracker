@@ -9,6 +9,7 @@ import { z } from 'zod'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Input } from '@/components/ui/Input'
+import { Wordmark } from '@/components/ui/Wordmark'
 import { ApiError } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
 
@@ -40,7 +41,7 @@ export function SignupForm() {
     setFormError(null)
     try {
       await signup(values.username, values.email, values.password)
-      router.push('/')
+      router.push('/dashboard')
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         setFormError('Username or email already taken')
@@ -54,7 +55,7 @@ export function SignupForm() {
     <main className="flex min-h-screen items-center justify-center bg-ground px-6 text-ink">
       <div className="w-full max-w-sm">
         <h1 className="mb-8 text-center text-3xl font-semibold tracking-tight">
-          Finance <span className="text-highlight">Tracker</span>
+          <Wordmark href="/" />
         </h1>
         <Card>
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>

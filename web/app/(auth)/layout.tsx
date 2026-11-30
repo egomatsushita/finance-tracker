@@ -10,7 +10,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!loading && user !== null) {
-      router.replace('/')
+      router.replace('/dashboard')
     }
   }, [loading, user, router])
 

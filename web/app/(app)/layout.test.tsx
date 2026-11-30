@@ -9,7 +9,7 @@ const { useAuthMock, replace } = vi.hoisted(() => ({
 vi.mock('@/lib/auth', () => ({ useAuth: useAuthMock }))
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace }),
-  usePathname: () => '/',
+  usePathname: () => '/dashboard',
 }))
 vi.mock('@/components/nav/AppShell', () => ({
   AppShell: ({ children }: { children: React.ReactNode }) => <div data-testid="app-shell">{children}</div>,

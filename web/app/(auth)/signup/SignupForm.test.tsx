@@ -32,6 +32,11 @@ describe('SignupForm', () => {
     expect(screen.getByRole('button', { name: 'Sign up' })).toBeInTheDocument()
   })
 
+  it('links the brand wordmark back to the landing', () => {
+    render(<SignupForm />)
+    expect(screen.getByRole('link', { name: 'Finance Tracker' })).toHaveAttribute('href', '/')
+  })
+
   it('shows validation errors on empty submit and does not call signup', async () => {
     const user = userEvent.setup()
     render(<SignupForm />)
@@ -86,7 +91,7 @@ describe('SignupForm', () => {
     expect(signup).not.toHaveBeenCalled()
   })
 
-  it('calls signup with only username/email/password and navigates to / on success', async () => {
+  it('calls signup with only username/email/password and navigates to /dashboard on success', async () => {
     signup.mockResolvedValue(undefined)
     const user = userEvent.setup()
     render(<SignupForm />)
@@ -97,7 +102,7 @@ describe('SignupForm', () => {
     await user.type(screen.getByLabelText('Confirm password'), 'password123')
     await user.click(screen.getByRole('button', { name: 'Sign up' }))
 
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/'))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
     expect(signup).toHaveBeenCalledWith('newbie', 'newbie@example.com', 'password123')
   })
 
@@ -155,7 +160,7 @@ describe('SignupForm', () => {
     expect(signup).toHaveBeenCalledTimes(1)
 
     resolveSignup()
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/'))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
   })
 
   it('links back to the login page', () => {

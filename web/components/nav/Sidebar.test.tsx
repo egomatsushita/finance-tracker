@@ -13,21 +13,21 @@ describe('Sidebar', () => {
     render(<Sidebar onLogout={vi.fn()} />)
 
     expect(screen.getByRole('link', { name: 'Transactions' })).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByRole('link', { name: 'Overview' })).not.toHaveAttribute('aria-current')
+    expect(screen.getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current')
     expect(screen.getByRole('link', { name: 'Profile' })).not.toHaveAttribute('aria-current')
   })
 
   it('renders all nav links', () => {
-    usePathnameMock.mockReturnValue('/')
+    usePathnameMock.mockReturnValue('/dashboard')
     render(<Sidebar onLogout={vi.fn()} />)
 
-    expect(screen.getByRole('link', { name: 'Overview' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard')
     expect(screen.getByRole('link', { name: 'Transactions' })).toHaveAttribute('href', '/transactions')
     expect(screen.getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/profile')
   })
 
   it('calls onLogout when the logout button is clicked', async () => {
-    usePathnameMock.mockReturnValue('/')
+    usePathnameMock.mockReturnValue('/dashboard')
     const onLogout = vi.fn()
     render(<Sidebar onLogout={onLogout} />)
 
