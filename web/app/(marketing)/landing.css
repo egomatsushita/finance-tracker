@@ -149,13 +149,13 @@
 .landing .hero {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 96px 24px 0;
+  padding: 64px 24px 0;
 }
 
 .landing .heroTitle {
   margin: 0;
   max-width: 1100px;
-  font-size: clamp(52px, 7.5vw, 108px);
+  font-size: clamp(44px, 6vw, 88px);
   line-height: 0.95;
   letter-spacing: -0.05em;
   font-weight: 800;
@@ -183,7 +183,7 @@
 /* ---- Product preview ---- */
 .landing .previewSection {
   max-width: 1200px;
-  margin: 72px auto 0;
+  margin: 56px auto 0;
   padding: 0 24px;
 }
 
@@ -381,10 +381,12 @@
   background: var(--border);
 }
 
+/* Neutral bars — these are spend magnitudes, not warnings. Red is reserved
+   for negative changes (e.g. the expenses KPI delta). */
 .landing .catFill {
   height: 100%;
   border-radius: 3px;
-  background: var(--red);
+  background: var(--navy);
 }
 
 /* ---- Features ---- */
@@ -538,6 +540,12 @@
   margin-top: 36px;
 }
 
+.landing .finalCtaNote {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--text-subtle);
+}
+
 /* ---- Footer ---- */
 .landing .footer {
   border-top: 1.5px solid var(--navy);
@@ -549,8 +557,24 @@
   padding: 28px 24px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
   flex-wrap: wrap;
   font-size: 15px;
+  color: var(--navy);
+}
+
+.landing .footerNav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.landing .footerLink {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.landing .footerLink:hover {
   color: var(--navy);
 }

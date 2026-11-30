@@ -46,7 +46,7 @@ export function Features() {
         <div className="featureColLast">
           <div className="num stepLabel">{overview.step}</div>
           <h3 className="featureTitle">{overview.title}</h3>
-          <p className="featureText">See which categories grew, and by how much.</p>
+          <p className="featureText">See where each dollar goes.</p>
           <div className="num shareList">
             {CATEGORY_SHARES.map((share) => (
               <div key={share.name} className={share.muted ? 'shareRowMuted' : 'shareRow'}>

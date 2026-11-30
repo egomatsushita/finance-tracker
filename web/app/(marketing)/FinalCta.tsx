@@ -7,6 +7,7 @@ export function FinalCta() {
       <Link href="/signup" className="btnPrimaryLg finalCtaBtn">
         Start tracking free
       </Link>
+      <p className="finalCtaNote">Free, no card needed · Your data stays private</p>
     </section>
   )
 }
