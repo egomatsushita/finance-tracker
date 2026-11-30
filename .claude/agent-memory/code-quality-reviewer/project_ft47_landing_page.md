@@ -31,3 +31,18 @@ mini-bar-chart scaling, not a bug, even though it looks like a magic-number dupl
 at first glance.
 
 No backend changes in this ticket — frontend-only, `web/` directory.
+
+**Follow-up round (post design-review polish)**: `ProductPreview.tsx` became a
+`'use client'` component with real `useState` range toggle (Month/6 months/Year),
+backed by `landingData.ts`'s `RANGES` + `buildNetPaths()` (SVG path builder, safe on
+equal-value series via `span = max - min || 1`, and on `n === 1` via a width/2
+fallback — no live edge cases since the three datasets are hand-authored and always
+4+ points). Accessibility held: `role="group"` + `aria-pressed` on toggle buttons,
+`aria-label` built per-range via `netAriaLabel()`. Font system was unified in the
+same pass — only Bricolage Grotesque (weight 800) loads for the three display
+headlines in `(marketing)/layout.tsx`; everything else inherits the root layout's
+IBM Plex variables, DM Mono fully removed, no stale references found. Logout
+(`AppShell.tsx`) now hard-navigates to `/` (landing) instead of `/login`, kept
+deliberately distinct from `lib/api.ts`'s `handleUnauthorized()` (session-expiry,
+still `/login`) — both paths and their tests were updated consistently, no drift
+found on a second pass.

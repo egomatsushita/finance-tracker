@@ -111,6 +111,8 @@ export function netAriaLabel(data: RangeData) {
   return `${data.netTitle}: ${series}`
 }
 
+// Assumes a non-empty, all-positive `categories` array (true for every RANGES
+// entry above) — Math.max on an empty array would make every pct NaN%.
 export function categoryBars(categories: [string, number][]) {
   const max = Math.max(...categories.map(([, v]) => v))
   return categories.map(([name, value]) => ({
