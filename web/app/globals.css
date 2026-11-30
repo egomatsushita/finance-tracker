@@ -12,6 +12,7 @@
   --income: #367a55;
   --expense: #be5644;
   --highlight: #a78620;
+  --focus-ring: #0e7c66;
 }
 
 .dark {
@@ -25,6 +26,7 @@
   --income: #3f9a6e;
   --expense: #ca5f4e;
   --highlight: #c9a227;
+  --focus-ring: #2bb89a;
 }
 
 @theme inline {
@@ -45,4 +47,9 @@
 body {
   background: var(--ground);
   color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }

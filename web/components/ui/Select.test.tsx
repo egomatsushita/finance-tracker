@@ -74,6 +74,11 @@ describe('Select', () => {
     expect(ref.current).toBeInstanceOf(HTMLButtonElement)
   })
 
+  it('does not suppress the global focus-visible indicator', () => {
+    render(<Select label="Kind" options={options} value="income" onChange={vi.fn()} />)
+    expect(screen.getByLabelText('Kind').className).not.toContain('outline-none')
+  })
+
   it('does not open when disabled', async () => {
     const user = userEvent.setup()
     render(<Select label="Category" options={options} value="income" onChange={vi.fn()} disabled />)
