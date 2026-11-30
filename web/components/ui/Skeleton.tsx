@@ -4,7 +4,7 @@ export function Skeleton({ className = '', announce = true }: { className?: stri
       role={announce ? 'status' : undefined}
       aria-label={announce ? 'Loading' : undefined}
       aria-hidden={announce ? undefined : true}
-      className={`animate-pulse rounded-md bg-muted-border ${className}`}
+      className={`animate-pulse motion-reduce:animate-none rounded-md bg-muted-border ${className}`}
     />
   )
 }
