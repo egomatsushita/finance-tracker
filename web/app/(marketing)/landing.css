@@ -262,15 +262,27 @@
   font-size: 13px;
 }
 
-.landing .toggleItem {
+.landing .toggleItem,
+.landing .toggleItemActive {
+  font: inherit;
+  border: none;
+  cursor: pointer;
   padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.landing .toggleItem {
+  background: none;
   color: var(--text-muted);
 }
 
+.landing .toggleItem:hover {
+  color: var(--navy);
+}
+
 .landing .toggleItemActive {
-  padding: 6px 10px;
-  border-radius: 6px;
   background: var(--border);
+  color: var(--navy);
 }
 
 .landing .kpiRow {
