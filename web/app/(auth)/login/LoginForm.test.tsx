@@ -30,6 +30,11 @@ describe('LoginForm', () => {
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument()
   })
 
+  it('links the brand wordmark back to the landing', () => {
+    render(<LoginForm />)
+    expect(screen.getByRole('link', { name: 'Finance Tracker' })).toHaveAttribute('href', '/')
+  })
+
   it('shows validation errors on empty submit and does not call login', async () => {
     const user = userEvent.setup()
     render(<LoginForm />)
@@ -41,7 +46,7 @@ describe('LoginForm', () => {
     expect(login).not.toHaveBeenCalled()
   })
 
-  it('calls login and navigates to / on success', async () => {
+  it('calls login and navigates to /dashboard on success', async () => {
     login.mockResolvedValue(undefined)
     const user = userEvent.setup()
     render(<LoginForm />)

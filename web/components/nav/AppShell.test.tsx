@@ -93,7 +93,7 @@ describe('AppShell', () => {
     expect(screen.queryAllByRole('link', { name: 'Dashboard' })).toHaveLength(1)
   })
 
-  it('logs out and hard-navigates to /login when logout is clicked', async () => {
+  it('logs out and hard-navigates to the landing when logout is clicked', async () => {
     stubMatchMedia(false)
     const logout = vi.fn().mockResolvedValue(undefined)
     useAuthMock.mockReturnValue({ logout })
@@ -105,10 +105,10 @@ describe('AppShell', () => {
 
     await userEvent.click(screen.getAllByRole('button', { name: 'Log out' })[0])
     expect(logout).toHaveBeenCalledTimes(1)
-    expect(window.location.assign).toHaveBeenCalledWith('/login')
+    expect(window.location.assign).toHaveBeenCalledWith('/')
   })
 
-  it('still hard-navigates to /login when logout rejects', async () => {
+  it('still hard-navigates to the landing when logout rejects', async () => {
     stubMatchMedia(false)
     const logout = vi.fn().mockRejectedValue(new Error('network down'))
     useAuthMock.mockReturnValue({ logout })
@@ -119,7 +119,7 @@ describe('AppShell', () => {
     )
 
     await userEvent.click(screen.getAllByRole('button', { name: 'Log out' })[0])
-    expect(window.location.assign).toHaveBeenCalledWith('/login')
+    expect(window.location.assign).toHaveBeenCalledWith('/')
   })
 
   it('renders children inside the main content area', () => {

@@ -54,7 +54,9 @@ export function SignupForm() {
     <main className="flex min-h-screen items-center justify-center bg-ground px-6 text-ink">
       <div className="w-full max-w-sm">
         <h1 className="mb-8 text-center text-3xl font-semibold tracking-tight">
-          Finance <span className="text-highlight">Tracker</span>
+          <Link href="/">
+            Finance <span className="text-highlight">Tracker</span>
+          </Link>
         </h1>
         <Card>
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
