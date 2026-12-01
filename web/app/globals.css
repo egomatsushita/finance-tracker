@@ -56,6 +56,12 @@ body {
   outline-offset: 2px;
 }
 
+*,
+::before,
+::after {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
