@@ -1,27 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { COLOR_SCHEME_STORAGE_KEY, colorSchemeScript } from './colorSchemeScript'
 
-type MediaQueryListener = (event: { matches: boolean }) => void
-
-function stubMatchMedia(initialMatches: boolean) {
-  let listener: MediaQueryListener | null = null
-  const mql = {
-    matches: initialMatches,
-    addEventListener: (_: string, cb: MediaQueryListener) => {
-      listener = cb
-    },
-    removeEventListener: () => {
-      listener = null
-    },
-  }
-  vi.stubGlobal('matchMedia', vi.fn().mockReturnValue(mql))
-  return {
-    mql,
-    fireChange: (matches: boolean) => {
-      mql.matches = matches
-      listener?.({ matches })
-    },
-  }
+function stubMatchMedia(matches: boolean) {
+  const mql = { matches }
+  const matchMediaMock = vi.fn().mockReturnValue(mql)
+  vi.stubGlobal('matchMedia', matchMediaMock)
+  return matchMediaMock
 }
 
 function runScript() {
@@ -53,13 +37,11 @@ describe('colorSchemeScript', () => {
     expect(document.documentElement.style.colorScheme).toBe('light')
   })
 
-  it('prefers a stored dark preference over a light OS setting, and stops listening for OS changes', () => {
+  it('prefers a stored dark preference over a light OS setting', () => {
     localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, 'dark')
-    const { mql } = stubMatchMedia(false)
-    const addSpy = vi.spyOn(mql, 'addEventListener')
+    stubMatchMedia(false)
     runScript()
     expect(document.documentElement.classList.contains('dark')).toBe(true)
-    expect(addSpy).not.toHaveBeenCalled()
   })
 
   it('prefers a stored light preference over a dark OS setting', () => {
@@ -69,12 +51,9 @@ describe('colorSchemeScript', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 
-  it('keeps following live OS changes when there is no stored preference', () => {
-    const { fireChange } = stubMatchMedia(false)
+  it('does not register a listener for live OS changes', () => {
+    const matchMediaMock = stubMatchMedia(false)
     runScript()
-    expect(document.documentElement.classList.contains('dark')).toBe(false)
-
-    fireChange(true)
-    expect(document.documentElement.classList.contains('dark')).toBe(true)
+    expect(matchMediaMock).toHaveBeenCalledTimes(1)
   })
 })

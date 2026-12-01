@@ -1,5 +1,10 @@
 export const COLOR_SCHEME_STORAGE_KEY = 'theme'
 
+// Reads the OS preference only once, on initial load, when there is no stored
+// preference yet. It is deliberately not kept in sync with live OS changes
+// afterward (no matchMedia listener) — ThemeProvider (lib/theme.tsx) is the
+// only thing that mutates the theme after this point, so there's a single
+// source of truth once the page has loaded.
 export const colorSchemeScript = `
 (function () {
   var KEY = "${COLOR_SCHEME_STORAGE_KEY}";
@@ -11,11 +16,7 @@ export const colorSchemeScript = `
   if (stored === "dark" || stored === "light") {
     apply(stored === "dark");
   } else {
-    var mql = window.matchMedia("(prefers-color-scheme: dark)");
-    apply(mql.matches);
-    mql.addEventListener("change", function (e) {
-      apply(e.matches);
-    });
+    apply(window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
 })();
 `

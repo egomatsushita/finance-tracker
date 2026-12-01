@@ -22,7 +22,7 @@ Add a user-controlled light/dark toggle, available from the app's `Sidebar`, `To
 ### Toggle behavior
 
 - A single icon button (Sun in light mode, Moon in dark mode) cycles between Light and Dark on click. No third "System" state is exposed in the UI.
-- Before any explicit choice has been made (no stored preference), the initial theme is derived from `prefers-color-scheme`, consistent with the existing inline script.
+- Before any explicit choice has been made (no stored preference), the initial theme is derived from `prefers-color-scheme`, read once on page load — not kept in sync with live OS changes while the tab is open, before or after the first explicit choice. (Revised during implementation/code-review: the original spec described live OS tracking until the first toggle; that was dropped because it let the DOM's `.dark` class and React's theme state fall out of sync with no single source of truth. See `web/lib/colorSchemeScript.ts`.)
 - The first click stores an explicit preference; from that point on, OS-level `prefers-color-scheme` changes no longer affect the app — the stored choice wins until the user toggles again.
 - The preference is a single value shared across the landing page and the authenticated app (one storage key, one visual identity for the whole site).
 - The toggle appears in `Sidebar` (desktop), `TopBar` (mobile), and `LandingHeader` (marketing). All toggles reflect and control the same shared state within a session.
