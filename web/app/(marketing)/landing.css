@@ -13,11 +13,13 @@
   --text-muted: #52525b;
   --text-subtle: #71717a;
   --green: #0b6b57;
-  --green-hover: #08503f;
+  --green-solid: var(--green);
+  --green-solid-hover: #08503f;
   --gold-logo: #a8771f;
   --gold-text: #8a6216;
   --gold-fill: rgba(168, 119, 31, 0.12);
   --red: #b4463f;
+  --surface: #ffffff;
   --border: rgba(15, 30, 51, 0.1);
   --border-strong: rgba(15, 30, 51, 0.12);
   --border-top: rgba(15, 30, 51, 0.22);
@@ -29,6 +31,38 @@
   color: var(--navy);
   /* --font-ibm-sans / --font-ibm-mono come from the root layout's <html>; see layout.tsx. */
   font-family: var(--font-ibm-sans), system-ui, sans-serif;
+}
+
+/*
+ * Dark variant — see docs/adr/0001-landing-page-own-dark-palette.md. Values are
+ * authored independently of the app's --color-* tokens (same contrast-boosting
+ * approach, different source of truth), contrast-audited in contrast.test.ts.
+ */
+.dark .landing {
+  --navy: #f2f1f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a8a7b3;
+  --text-subtle: #8c8b96;
+  /* --green and --green-solid diverge here (same value in light mode): a green
+   * bright enough to read as text on this near-black background isn't dark
+   * enough to hold AA-contrasting white button text, so text accent
+   * (--green) and solid-fill button/bar background (--green-solid) need
+   * separate values. */
+  --green: #3ddba3;
+  --green-solid: #157057;
+  --green-solid-hover: #0f5844;
+  --gold-logo: #d9a63f;
+  --gold-text: #e3b354;
+  --gold-fill: rgba(217, 166, 63, 0.16);
+  --red: #e2645a;
+  --surface: #151518;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-top: rgba(255, 255, 255, 0.24);
+  --row-divider: rgba(255, 255, 255, 0.08);
+  --active-bg: rgba(255, 255, 255, 0.07);
+
+  background: #09090b;
 }
 
 .landing .num {
@@ -83,6 +117,15 @@
   color: var(--navy);
 }
 
+.landing .themeToggle {
+  color: var(--text-muted);
+}
+
+.landing .themeToggle:hover {
+  background: var(--active-bg);
+  color: var(--navy);
+}
+
 .landing .authBlock {
   display: flex;
   gap: 6px;
@@ -102,7 +145,7 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  background: var(--green);
+  background: var(--green-solid);
   color: #ffffff;
   text-decoration: none;
   font-size: 16px;
@@ -112,7 +155,7 @@
 }
 
 .landing .btnPrimarySm:hover {
-  background: var(--green-hover);
+  background: var(--green-solid-hover);
 }
 
 .landing .btnPrimaryLg {
@@ -120,7 +163,7 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  background: var(--green);
+  background: var(--green-solid);
   color: #ffffff;
   text-decoration: none;
   font-size: 17px;
@@ -130,7 +173,7 @@
 }
 
 .landing .btnPrimaryLg:hover {
-  background: var(--green-hover);
+  background: var(--green-solid-hover);
 }
 
 .landing .btnOutline {
@@ -194,7 +237,7 @@
   border: 1px solid var(--border-strong);
   border-top-color: var(--border-top);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--surface);
   overflow: hidden;
   box-shadow: 0 40px 100px -40px rgba(15, 30, 51, 0.22);
 }
@@ -507,7 +550,7 @@
 
 .landing .barInc {
   flex: 1;
-  background: var(--green);
+  background: var(--green-solid);
   border-radius: 3px 3px 0 0;
 }
 

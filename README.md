@@ -1,8 +1,11 @@
-# Personal Financial Tracker API
+# Finance Tracker
 
-A RESTful API built to learn FastAPI and Pydantic, tracking personal income, expenses, and budgets. Uses modern async Python patterns and a Router &rarr; Service &rarr; Repository architecture.
+A full-stack personal finance tracker, built to learn FastAPI/Pydantic and Next.js. Tracks income, expenses, and budgets behind a public marketing site, auth flow, and dashboard.
 
-## Setup & Installation
+- **`app/`** — a RESTful API using modern async Python patterns and a Router &rarr; Service &rarr; Repository architecture.
+- **`web/`** — a Next.js (App Router, TypeScript, Tailwind v4) frontend with a marketing landing page, signup/login, a transactions dashboard, and a profile page. See [`web/README.md`](web/README.md) for frontend-specific setup.
+
+## Backend Setup & Installation
 
 ### Prerequisites
 
@@ -90,9 +93,43 @@ Seed users are created automatically during migration to provide a full app expe
 
 Source code changes on the host are reflected immediately via hot-reload — no rebuild needed.
 
+## Frontend Setup & Installation
+
+### Prerequisites
+
+- Node.js 20+
+- A running backend (see above) — the frontend calls it directly, no API gateway
+
+### Installation
+
+1. **Install dependencies**
+
+   ```bash
+   cd web
+   npm install
+   ```
+
+2. **Set up environment variables**
+
+   ```bash
+   cp .env.local.example .env.local
+   ```
+
+   Point it at your running backend's URL.
+
+3. **Start the dev server**
+
+   ```bash
+   npm run dev
+   ```
+
+   The app will be available at `http://localhost:3000`: a marketing landing page at `/`, with `/login`, `/signup`, `/dashboard`, `/transactions`, and `/profile` behind auth. Visit `/design` to see the shared color/typography tokens (IBM Plex Sans/Mono).
+
+See [`web/README.md`](web/README.md) for more detail.
+
 ## Claude Code Skills
 
-Five slash commands are integrated into the development workflow as Claude Code custom commands, covering the full development lifecycle from spec to pull request.
+Five project-specific slash commands are integrated into the development workflow as Claude Code custom commands, covering spec through pull request. They're one part of a larger staged feature workflow (grill &rarr; spec &rarr; plan &rarr; implement &rarr; review &rarr; PR &rarr; retro) documented in [`docs/WORKFLOW.md`](docs/WORKFLOW.md).
 
 ### `/spec` — Feature Spec Generator
 

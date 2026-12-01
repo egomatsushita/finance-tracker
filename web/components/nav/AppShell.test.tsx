@@ -11,6 +11,9 @@ vi.mock('@/lib/auth', () => ({ useAuth: useAuthMock }))
 vi.mock('next/navigation', () => ({
   usePathname: usePathnameMock,
 }))
+vi.mock('@/lib/theme', () => ({
+  useTheme: () => ({ theme: 'light', mounted: true, toggleTheme: vi.fn() }),
+}))
 
 import { AppShell } from './AppShell'
 

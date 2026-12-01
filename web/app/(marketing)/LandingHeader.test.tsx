@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from 'vitest'
 
 const { useAuthMock } = vi.hoisted(() => ({ useAuthMock: vi.fn() }))
 vi.mock('@/lib/auth', () => ({ useAuth: useAuthMock }))
+vi.mock('@/lib/theme', () => ({
+  useTheme: () => ({ theme: 'light', mounted: true, toggleTheme: vi.fn() }),
+}))
 
 import { LandingHeader } from './LandingHeader'
 
@@ -37,5 +40,12 @@ describe('LandingHeader', () => {
     expect(screen.getByRole('link', { name: 'Log in' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Sign up' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Go to dashboard' })).not.toBeInTheDocument()
+  })
+
+  it('shows a theme toggle', () => {
+    useAuthMock.mockReturnValue({ user: null, loading: false })
+    render(<LandingHeader />)
+
+    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument()
   })
 })

@@ -2,6 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   --ground: #eef1f5;
   --surface: #ffffff;
   --ink: #0b1f3a;
@@ -16,6 +17,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --ground: #09090b;
   --surface: #151518;
   --ink: #f2f1f5;
@@ -52,6 +54,12 @@ body {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+*,
+::before,
+::after {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
