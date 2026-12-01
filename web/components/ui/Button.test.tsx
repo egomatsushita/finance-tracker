@@ -40,4 +40,11 @@ describe('Button', () => {
     button.click()
     expect(onClick).not.toHaveBeenCalled()
   })
+
+  it('keeps the loading spinner animating under reduced motion — it is essential state feedback, not decorative', () => {
+    render(<Button isLoading>Sign in</Button>)
+    const spinner = screen.getByRole('button').querySelector('[aria-hidden="true"]')
+    expect(spinner?.className).toContain('animate-spin')
+    expect(spinner?.className).not.toContain('motion-reduce:animate-none')
+  })
 })

@@ -22,4 +22,9 @@ describe('Input', () => {
     fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'member' } })
     expect(ref.current?.value).toBe('member')
   })
+
+  it('does not suppress the global focus-visible indicator', () => {
+    render(<Input label="Username" />)
+    expect(screen.getByLabelText('Username').className).not.toContain('outline-none')
+  })
 })

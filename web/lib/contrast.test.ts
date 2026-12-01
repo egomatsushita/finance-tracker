@@ -1,0 +1,116 @@
+import { readFileSync } from 'fs'
+import path from 'path'
+import { describe, expect, it } from 'vitest'
+import { contrastRatio } from './contrast'
+
+const AA_TEXT = 4.5
+const AA_UI = 3
+
+function extractBlock(css: string, selector: string): string {
+  const escaped = selector.replace(/[.#]/g, '\\$&')
+  const match = css.match(new RegExp(`${escaped}\\s*{([^}]*)}`))
+  if (!match) throw new Error(`block not found: ${selector}`)
+  return match[1]
+}
+
+function extractVars(block: string): Record<string, string> {
+  const vars: Record<string, string> = {}
+  for (const m of block.matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{6});/g)) {
+    vars[m[1]] = m[2]
+  }
+  return vars
+}
+
+const globalsCss = readFileSync(path.resolve(__dirname, '../app/globals.css'), 'utf-8')
+const landingCss = readFileSync(path.resolve(__dirname, '../app/(marketing)/landing.css'), 'utf-8')
+
+const light = extractVars(extractBlock(globalsCss, ':root'))
+const dark = extractVars(extractBlock(globalsCss, '.dark'))
+const landing = extractVars(extractBlock(landingCss, '.landing'))
+
+// :root's --brand-solid is a var() reference, not a hex literal, so the regex above misses it.
+light['brand-solid'] ??= light.brand
+
+// --muted-border is exempt from the 3:1 non-text check: every real usage is a
+// decorative divider where background color or spacing already marks the boundary.
+
+describe('app token contrast (light)', () => {
+  it.each([
+    ['ink on ground', 'ink', 'ground', AA_TEXT],
+    ['ink on surface', 'ink', 'surface', AA_TEXT],
+    ['muted-text on ground', 'muted-text', 'ground', AA_TEXT],
+    ['muted-text on surface', 'muted-text', 'surface', AA_TEXT],
+    ['income on ground', 'income', 'ground', AA_TEXT],
+    ['income on surface', 'income', 'surface', AA_TEXT],
+    ['expense on ground', 'expense', 'ground', AA_TEXT],
+    ['expense on surface', 'expense', 'surface', AA_TEXT],
+    ['brand on ground', 'brand', 'ground', AA_TEXT],
+    ['brand on surface', 'brand', 'surface', AA_TEXT],
+    ['focus-ring on ground', 'focus-ring', 'ground', AA_UI],
+    ['focus-ring on surface', 'focus-ring', 'surface', AA_UI],
+  ])('%s meets AA', (_label, fg, bg, min) => {
+    expect(contrastRatio(light[fg], light[bg])).toBeGreaterThanOrEqual(min)
+  })
+
+  it('highlight meets AA as large-text KPI figure on surface and ground', () => {
+    expect(contrastRatio(light.highlight, light.surface)).toBeGreaterThanOrEqual(AA_UI)
+    expect(contrastRatio(light.highlight, light.ground)).toBeGreaterThanOrEqual(AA_UI)
+  })
+
+  it('white text on brand-solid (primary button) meets AA text contrast', () => {
+    expect(contrastRatio('#ffffff', light['brand-solid'])).toBeGreaterThanOrEqual(AA_TEXT)
+  })
+
+  it('focus-ring meets AA against the landing page background (the global stylesheet reaches .landing too)', () => {
+    expect(contrastRatio(light['focus-ring'], '#ffffff')).toBeGreaterThanOrEqual(AA_UI)
+  })
+})
+
+describe('app token contrast (dark)', () => {
+  it.each([
+    ['ink on ground', 'ink', 'ground', AA_TEXT],
+    ['ink on surface', 'ink', 'surface', AA_TEXT],
+    ['muted-text on ground', 'muted-text', 'ground', AA_TEXT],
+    ['muted-text on surface', 'muted-text', 'surface', AA_TEXT],
+    ['income on ground', 'income', 'ground', AA_TEXT],
+    ['income on surface', 'income', 'surface', AA_TEXT],
+    ['expense on ground', 'expense', 'ground', AA_TEXT],
+    ['expense on surface', 'expense', 'surface', AA_TEXT],
+    ['brand on ground', 'brand', 'ground', AA_TEXT],
+    ['brand on surface', 'brand', 'surface', AA_TEXT],
+    ['focus-ring on ground', 'focus-ring', 'ground', AA_UI],
+    ['focus-ring on surface', 'focus-ring', 'surface', AA_UI],
+  ])('%s meets AA', (_label, fg, bg, min) => {
+    expect(contrastRatio(dark[fg], dark[bg])).toBeGreaterThanOrEqual(min)
+  })
+
+  it('highlight meets AA as large-text KPI figure on surface and ground', () => {
+    expect(contrastRatio(dark.highlight, dark.surface)).toBeGreaterThanOrEqual(AA_UI)
+    expect(contrastRatio(dark.highlight, dark.ground)).toBeGreaterThanOrEqual(AA_UI)
+  })
+
+  it('white text on brand-solid (primary button) meets AA text contrast', () => {
+    expect(contrastRatio('#ffffff', dark['brand-solid'])).toBeGreaterThanOrEqual(AA_TEXT)
+  })
+})
+
+describe('landing token contrast (light)', () => {
+  it.each([
+    ['navy on white', 'navy', AA_TEXT],
+    ['text-secondary on white', 'text-secondary', AA_TEXT],
+    ['text-muted on white', 'text-muted', AA_TEXT],
+    ['green on white', 'green', AA_TEXT],
+    ['gold-text on white', 'gold-text', AA_TEXT],
+    ['red on white', 'red', AA_TEXT],
+  ])('%s meets AA', (_label, fg, min) => {
+    expect(contrastRatio(landing[fg], '#ffffff')).toBeGreaterThanOrEqual(min)
+  })
+
+  it('text-subtle meets AA large-text threshold on white (used for sub-headings/captions)', () => {
+    expect(contrastRatio(landing['text-subtle'], '#ffffff')).toBeGreaterThanOrEqual(AA_UI)
+  })
+
+  it('white text on green (primary CTA) meets AA text contrast', () => {
+    expect(contrastRatio('#ffffff', landing.green)).toBeGreaterThanOrEqual(AA_TEXT)
+  })
+})

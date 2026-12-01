@@ -8,9 +8,11 @@
   --muted-text: #5b6b82;
   --muted-border: #e3e7ec;
   --brand: #0e7c66;
-  --income: #3f8f64;
-  --expense: #c2604f;
-  --highlight: #c9a227;
+  --brand-solid: var(--brand);
+  --income: #367a55;
+  --expense: #b24f3e;
+  --highlight: #a78620;
+  --focus-ring: #0e7c66;
 }
 
 .dark {
@@ -20,9 +22,11 @@
   --muted-text: #9a98a3;
   --muted-border: #232327;
   --brand: #2bb89a;
+  --brand-solid: #1e826d;
   --income: #3f9a6e;
   --expense: #ca5f4e;
   --highlight: #c9a227;
+  --focus-ring: #2bb89a;
 }
 
 @theme inline {
@@ -32,6 +36,7 @@
   --color-muted-text: var(--muted-text);
   --color-muted-border: var(--muted-border);
   --color-brand: var(--brand);
+  --color-brand-solid: var(--brand-solid);
   --color-income: var(--income);
   --color-expense: var(--expense);
   --color-highlight: var(--highlight);
@@ -42,4 +47,18 @@
 body {
   background: var(--ground);
   color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

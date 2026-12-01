@@ -7,6 +7,11 @@ describe('Skeleton', () => {
     render(<Skeleton className="h-4 w-4" />)
     expect(screen.getByRole('status')).toBeInTheDocument()
   })
+
+  it('stops the decorative pulse animation when the user prefers reduced motion', () => {
+    render(<Skeleton className="h-4 w-4" />)
+    expect(screen.getByRole('status').className).toContain('motion-reduce:animate-none')
+  })
 })
 
 describe('AppShellSkeleton', () => {

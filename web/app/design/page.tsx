@@ -5,6 +5,7 @@ const colorTokens = [
   { name: 'Muted text', className: 'bg-muted-text', role: 'Secondary text' },
   { name: 'Muted border', className: 'bg-muted-border', role: 'Borders / dividers' },
   { name: 'Brand', className: 'bg-brand', role: 'Primary interactive accent' },
+  { name: 'Brand solid', className: 'bg-brand-solid', role: 'Solid button fill (white text; same as Brand in light mode)' },
   { name: 'Income', className: 'bg-income', role: 'Positive amounts' },
   { name: 'Expense', className: 'bg-expense', role: 'Negative amounts / alerts' },
   { name: 'Highlight', className: 'bg-highlight', role: 'Signature KPI figure (used sparingly)' },
