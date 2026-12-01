@@ -4,6 +4,9 @@ import { describe, expect, it, vi } from 'vitest'
 
 const { usePathnameMock } = vi.hoisted(() => ({ usePathnameMock: vi.fn() }))
 vi.mock('next/navigation', () => ({ usePathname: usePathnameMock }))
+vi.mock('@/lib/theme', () => ({
+  useTheme: () => ({ theme: 'light', mounted: true, toggleTheme: vi.fn() }),
+}))
 
 import { Sidebar } from './Sidebar'
 
@@ -33,5 +36,12 @@ describe('Sidebar', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Log out' }))
     expect(onLogout).toHaveBeenCalledTimes(1)
+  })
+
+  it('shows a theme toggle', () => {
+    usePathnameMock.mockReturnValue('/dashboard')
+    render(<Sidebar onLogout={vi.fn()} />)
+
+    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument()
   })
 })

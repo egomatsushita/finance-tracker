@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { Wordmark } from '@/components/ui/Wordmark'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useAuth } from '@/lib/auth'
 
 export function LandingHeader() {
@@ -16,6 +17,7 @@ export function LandingHeader() {
         </a>
       </nav>
       <div className="authBlock">
+        <ThemeToggle className="themeToggle" />
         {user ? (
           <Link href="/dashboard" className="btnPrimarySm">
             Go to dashboard

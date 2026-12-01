@@ -83,6 +83,15 @@
   color: var(--navy);
 }
 
+.landing .themeToggle {
+  color: var(--text-muted);
+}
+
+.landing .themeToggle:hover {
+  background: var(--active-bg);
+  color: var(--navy);
+}
+
 .landing .authBlock {
   display: flex;
   gap: 6px;

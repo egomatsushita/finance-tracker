@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from 'vitest'
 
 const { useAuthMock } = vi.hoisted(() => ({ useAuthMock: vi.fn() }))
 vi.mock('@/lib/auth', () => ({ useAuth: useAuthMock }))
+vi.mock('@/lib/theme', () => ({
+  useTheme: () => ({ theme: 'light', mounted: true, toggleTheme: vi.fn() }),
+}))
 
 import LandingPage from './page'
 
