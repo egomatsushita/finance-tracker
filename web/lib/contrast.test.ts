@@ -27,9 +27,12 @@ const landingCss = readFileSync(path.resolve(__dirname, '../app/(marketing)/land
 const light = extractVars(extractBlock(globalsCss, ':root'))
 const dark = extractVars(extractBlock(globalsCss, '.dark'))
 const landing = extractVars(extractBlock(landingCss, '.landing'))
+const landingDark = extractVars(extractBlock(landingCss, '.dark .landing'))
 
 // :root's --brand-solid is a var() reference, not a hex literal, so the regex above misses it.
 light['brand-solid'] ??= light.brand
+
+const LANDING_DARK_BG = '#09090b'
 
 // --muted-border is exempt from the 3:1 non-text check: every real usage is a
 // decorative divider where background color or spacing already marks the boundary.
@@ -112,5 +115,26 @@ describe('landing token contrast (light)', () => {
 
   it('white text on green (primary CTA) meets AA text contrast', () => {
     expect(contrastRatio('#ffffff', landing.green)).toBeGreaterThanOrEqual(AA_TEXT)
+  })
+})
+
+describe('landing token contrast (dark)', () => {
+  it.each([
+    ['navy on dark bg', 'navy', AA_TEXT],
+    ['text-secondary on dark bg', 'text-secondary', AA_TEXT],
+    ['text-muted on dark bg', 'text-muted', AA_TEXT],
+    ['green on dark bg', 'green', AA_TEXT],
+    ['gold-text on dark bg', 'gold-text', AA_TEXT],
+    ['red on dark bg', 'red', AA_TEXT],
+  ])('%s meets AA', (_label, fg, min) => {
+    expect(contrastRatio(landingDark[fg], LANDING_DARK_BG)).toBeGreaterThanOrEqual(min)
+  })
+
+  it('text-subtle meets AA large-text threshold on dark bg', () => {
+    expect(contrastRatio(landingDark['text-subtle'], LANDING_DARK_BG)).toBeGreaterThanOrEqual(AA_UI)
+  })
+
+  it('white text on green-solid (primary CTA) meets AA text contrast', () => {
+    expect(contrastRatio('#ffffff', landingDark['green-solid'])).toBeGreaterThanOrEqual(AA_TEXT)
   })
 })
