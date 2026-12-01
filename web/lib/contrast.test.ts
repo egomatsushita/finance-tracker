@@ -137,4 +137,19 @@ describe('landing token contrast (dark)', () => {
   it('white text on green-solid (primary CTA) meets AA text contrast', () => {
     expect(contrastRatio('#ffffff', landingDark['green-solid'])).toBeGreaterThanOrEqual(AA_TEXT)
   })
+
+  // The hero product-preview mockup (.previewCard) renders on its own --surface,
+  // not directly on .landing's background — audit text against that surface too.
+  it.each([
+    ['navy on preview-card surface', 'navy', AA_TEXT],
+    ['text-muted on preview-card surface', 'text-muted', AA_TEXT],
+    ['gold-text on preview-card surface', 'gold-text', AA_TEXT],
+    ['red on preview-card surface', 'red', AA_TEXT],
+  ])('%s meets AA', (_label, fg, min) => {
+    expect(contrastRatio(landingDark[fg], landingDark.surface)).toBeGreaterThanOrEqual(min)
+  })
+
+  it('text-subtle meets AA large-text threshold on preview-card surface', () => {
+    expect(contrastRatio(landingDark['text-subtle'], landingDark.surface)).toBeGreaterThanOrEqual(AA_UI)
+  })
 })

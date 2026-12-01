@@ -19,6 +19,7 @@
   --gold-text: #8a6216;
   --gold-fill: rgba(168, 119, 31, 0.12);
   --red: #b4463f;
+  --surface: #ffffff;
   --border: rgba(15, 30, 51, 0.1);
   --border-strong: rgba(15, 30, 51, 0.12);
   --border-top: rgba(15, 30, 51, 0.22);
@@ -54,6 +55,7 @@
   --gold-text: #e3b354;
   --gold-fill: rgba(217, 166, 63, 0.16);
   --red: #e2645a;
+  --surface: #151518;
   --border: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.14);
   --border-top: rgba(255, 255, 255, 0.24);
@@ -235,7 +237,7 @@
   border: 1px solid var(--border-strong);
   border-top-color: var(--border-top);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--surface);
   overflow: hidden;
   box-shadow: 0 40px 100px -40px rgba(15, 30, 51, 0.22);
 }
