@@ -4,7 +4,8 @@ export const COLOR_SCHEME_STORAGE_KEY = 'theme'
 // preference yet. It is deliberately not kept in sync with live OS changes
 // afterward (no matchMedia listener) — ThemeProvider (lib/theme.tsx) is the
 // only thing that mutates the theme after this point, so there's a single
-// source of truth once the page has loaded.
+// source of truth once the page has loaded. Its `apply()` mirrors
+// ThemeProvider.toggleTheme's DOM/storage writes by hand — keep them in sync.
 export const colorSchemeScript = `
 (function () {
   var KEY = "${COLOR_SCHEME_STORAGE_KEY}";

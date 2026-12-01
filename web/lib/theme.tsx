@@ -29,6 +29,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setMounted(true)
   }, [])
 
+  // Mirrors colorSchemeScript.ts's `apply()` + storage write — that script
+  // can't import this module (it must run before hydration), so keep the two
+  // in sync by hand if either one's behavior changes.
   const toggleTheme = useCallback(() => {
     setTheme((current) => {
       const next: Theme = current === 'dark' ? 'light' : 'dark'

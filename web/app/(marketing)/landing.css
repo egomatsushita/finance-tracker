@@ -42,6 +42,11 @@
   --text-secondary: #d4d4d8;
   --text-muted: #a8a7b3;
   --text-subtle: #8c8b96;
+  /* --green and --green-solid diverge here (same value in light mode): a green
+   * bright enough to read as text on this near-black background isn't dark
+   * enough to hold AA-contrasting white button text, so text accent
+   * (--green) and solid-fill button/bar background (--green-solid) need
+   * separate values. */
   --green: #3ddba3;
   --green-solid: #157057;
   --green-solid-hover: #0f5844;
