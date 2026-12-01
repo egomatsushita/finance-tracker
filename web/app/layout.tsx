@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
+import { colorSchemeScript } from '@/lib/colorSchemeScript'
 import './globals.css'
 import { Providers } from './providers'
 
@@ -24,19 +25,6 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
 }
-
-const colorSchemeScript = `
-(function () {
-  var mql = window.matchMedia("(prefers-color-scheme: dark)");
-  function apply(isDark) {
-    document.documentElement.classList.toggle("dark", isDark);
-  }
-  apply(mql.matches);
-  mql.addEventListener("change", function (e) {
-    apply(e.matches);
-  });
-})();
-`
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (

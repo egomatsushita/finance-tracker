@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { COLOR_SCHEME_STORAGE_KEY } from './colorSchemeScript'
 
 type Theme = 'light' | 'dark'
 
@@ -10,16 +11,21 @@ type ThemeContextValue = {
   toggleTheme: () => void
 }
 
-const STORAGE_KEY = 'theme'
-
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 
+function readAppliedTheme(): Theme {
+  return typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+    ? 'dark'
+    : 'light'
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light')
+  const [theme, setTheme] = useState<Theme>(readAppliedTheme)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+    // Intentional mount-detection flag, not a sync with external state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
   }, [])
 
@@ -28,7 +34,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const next: Theme = current === 'dark' ? 'light' : 'dark'
       document.documentElement.classList.toggle('dark', next === 'dark')
       document.documentElement.style.colorScheme = next
-      localStorage.setItem(STORAGE_KEY, next)
+      localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, next)
       return next
     })
   }, [])
