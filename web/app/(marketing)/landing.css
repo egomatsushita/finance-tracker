@@ -348,11 +348,11 @@
 
 .landing .previewBody {
   display: flex;
-  flex-wrap: wrap;
 }
 
 .landing .previewSidebar {
   flex: 1 1 200px;
+  min-width: 0;
   border-right: 1px solid var(--border);
   padding: 20px 12px;
   display: flex;
