@@ -111,10 +111,11 @@ Structure your review as follows:
 - **Refactor suggestions only when clearly beneficial.** Do not suggest refactors for style preference alone.
 - **Respect project conventions.** Flag deviations from the Router → Service → Repository pattern, docstring format, exception handling rules, and schema conventions as real issues.
 
-**Update your agent memory** as you discover recurring patterns, persistent anti-patterns, architectural drift, and common mistakes in this codebase. This builds institutional knowledge across reviews.
+**Update your agent memory**, but only when the note gives a *future* review a concrete lever it wouldn't otherwise have — an unresolved risk to re-check, a recurring pattern across multiple files/tickets, or a repo-specific gotcha that isn't obvious from reading the diff alone. A clean review with no blockers is not, by itself, memory-worthy — a "reviewed, no issues" entry costs future context for zero future lever and should not be written. This builds institutional knowledge across reviews, not a changelog of past reviews.
 
 Examples of what to record:
 - Recurring violation types (e.g., "Services frequently raise HTTPException instead of domain exceptions")
 - Common naming inconsistencies observed across files
 - Areas of the codebase that repeatedly introduce security or validation gaps
-- Positive patterns worth reinforcing in future reviews
+- A positive pattern worth reinforcing — only when it's non-obvious enough that a future reviewer might otherwise flag it as a false positive
+- An issue flagged as a Suggestion (not blocking) that would become a Major if it recurs a second time — name the condition that upgrades it
