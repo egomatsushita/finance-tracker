@@ -29,7 +29,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen bg-ground">
       <Sidebar onLogout={handleLogout} />
-      <div className="flex flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <TopBar isOpen={drawerOpen} onToggle={() => setDrawerOpen((open) => !open)} />
         <main className="flex-1">{children}</main>
       </div>
