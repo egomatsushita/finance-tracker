@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
 const { useAuthMock } = vi.hoisted(() => ({ useAuthMock: vi.fn() }))
@@ -46,6 +47,35 @@ describe('LandingHeader', () => {
     useAuthMock.mockReturnValue({ user: null, loading: false })
     render(<LandingHeader />)
 
-    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument()
+    // Two instances in the DOM, one for the desktop row and one for the
+    // mobile row next to the hamburger — same pattern as Sidebar/TopBar.
+    expect(screen.getAllByRole('button', { name: 'Switch to dark mode' })).toHaveLength(2)
+  })
+
+  it('opens the mobile drawer when the hamburger is clicked, and closes it on link click', async () => {
+    const user = userEvent.setup()
+    useAuthMock.mockReturnValue({ user: null, loading: false })
+    render(<LandingHeader />)
+
+    const toggle = screen.getByRole('button', { name: 'Toggle navigation menu' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByTestId('landing-mobile-drawer-backdrop')).not.toBeInTheDocument()
+
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByTestId('landing-mobile-drawer-backdrop')).toBeInTheDocument()
+
+    await user.click(screen.getAllByRole('link', { name: 'Features' })[1])
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByTestId('landing-mobile-drawer-backdrop')).not.toBeInTheDocument()
+  })
+
+  it('passes the current auth state through to the mobile drawer', async () => {
+    const user = userEvent.setup()
+    useAuthMock.mockReturnValue({ user: aUser, loading: false })
+    render(<LandingHeader />)
+
+    await user.click(screen.getByRole('button', { name: 'Toggle navigation menu' }))
+    expect(screen.getAllByRole('link', { name: 'Go to dashboard' })).toHaveLength(2)
   })
 })
