@@ -54,8 +54,8 @@ export function TransactionFilters({ value, onChange, onAddClick }: TransactionF
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-muted-border bg-surface p-4 md:flex-row md:items-end md:justify-between">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end">
+    <div className="flex flex-col gap-4 rounded-2xl border border-muted-border bg-surface p-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
         <Select
           label="Kind"
           options={KIND_OPTIONS}

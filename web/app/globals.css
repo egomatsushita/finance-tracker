@@ -1,5 +1,12 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+/* Single source of truth for the desktop sidebar/mobile-drawer split.
+   Keep in sync with DESKTOP_BREAKPOINT_QUERY in lib/hooks.ts. */
+@custom-variant nav-desktop {
+  @media (min-width: 1024px) {
+    @slot;
+  }
+}
 
 :root {
   color-scheme: light;
