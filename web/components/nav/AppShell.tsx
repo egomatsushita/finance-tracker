@@ -1,7 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { useAuth } from '@/lib/auth'
+import { useCloseOnDesktop } from '@/lib/hooks'
 import { MobileDrawer } from './MobileDrawer'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
@@ -23,15 +24,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.location.assign('/')
   }, [logout])
 
-  useEffect(() => {
-    const mql = window.matchMedia('(min-width: 768px)')
-    const onChange = (e: MediaQueryListEvent | MediaQueryList) => {
-      if (e.matches) setDrawerOpen(false)
-    }
-    onChange(mql)
-    mql.addEventListener('change', onChange)
-    return () => mql.removeEventListener('change', onChange)
-  }, [])
+  useCloseOnDesktop(setDrawerOpen)
 
   return (
     <div className="flex min-h-screen bg-ground">

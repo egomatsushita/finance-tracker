@@ -1,12 +1,19 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
+import { Menu } from 'lucide-react'
 import { Wordmark } from '@/components/ui/Wordmark'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useAuth } from '@/lib/auth'
+import { useCloseOnDesktop } from '@/lib/hooks'
+import { LandingMobileDrawer } from './LandingMobileDrawer'
 
 export function LandingHeader() {
   const { user } = useAuth()
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  useCloseOnDesktop(setDrawerOpen)
 
   return (
     <header className="header">
@@ -33,6 +40,19 @@ export function LandingHeader() {
           </>
         )}
       </div>
+      <div className="mobileHeaderControls">
+        <ThemeToggle className="themeToggle" />
+        <button
+          type="button"
+          onClick={() => setDrawerOpen((open) => !open)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={drawerOpen}
+          className="menuButton"
+        >
+          <Menu aria-hidden="true" className="menuIcon" />
+        </button>
+      </div>
+      <LandingMobileDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} user={user} />
     </header>
   )
 }

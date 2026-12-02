@@ -8,4 +8,4 @@
 - [FT-38 Overview page](project_ft38_overview_page.md) — sort_dir param, category shrink, seed migration, recharts dashboard; all minor, no blockers
 - [PUT /users session reissue fix](project_user_update_session_reissue.md) — fixes self-rename logout but introduces JWT/cookie expiry mismatch + router-to-router import
 - [FT-47 landing page](project_ft47_landing_page.md) — CSS Modules don't scope here (Turbopack strips it); plain global CSS manually prefixed `.landing` is the working pattern; clean route relocation
-- [FT-48 theme toggle](project_ft48_theme_toggle.md) — second-pass review clean; all 3 prior-round fixes (matchMedia listener, docs, previewCard surface) confirmed; only an ADR ticket-number typo
+- [FT-48 theme toggle](project_ft48_theme_toggle.md) — second-pass review clean; all 3 prior-round fixes (matchMedia listener, docs, previewCard surface) confirmed; don't re-flag from scratch

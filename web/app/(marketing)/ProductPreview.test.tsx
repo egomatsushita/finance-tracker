@@ -11,6 +11,13 @@ describe('ProductPreview', () => {
     expect(screen.getByRole('button', { name: '6 months' })).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('shows the active workspace item as a decorative context label', () => {
+    render(<ProductPreview />)
+    const label = screen.getByText('WORKSPACE / Dashboard')
+    expect(label).toBeInTheDocument()
+    expect(label.closest('[aria-hidden="true"]')).toBeInTheDocument()
+  })
+
   it('switches figures and heading when a different range is selected', async () => {
     const user = userEvent.setup()
     render(<ProductPreview />)

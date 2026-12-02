@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEscapeToClose } from '@/lib/hooks'
 import { LogoutButton } from './LogoutButton'
 import { NavLinks } from './NavLinks'
 
@@ -13,14 +13,7 @@ export function MobileDrawer({
   onClose: () => void
   onLogout: () => void
 }) {
-  useEffect(() => {
-    if (!isOpen) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [isOpen, onClose])
+  useEscapeToClose(isOpen, onClose)
 
   if (!isOpen) return null
 

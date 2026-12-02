@@ -45,5 +45,10 @@ grill-with-docs → spec → plan → implement → code-review → PR → retro
   for an existing pattern before investigating or inventing one.
 - **Verify the fix kills the observed symptom** before declaring success — a passing
   test is not proof the real problem is gone.
+- **QA a band around a new breakpoint, not just the value.** A CSS breakpoint added
+  on top of existing fluid layout (`flex-wrap`, `grid-auto-*`) can disagree with it:
+  the breakpoint and the layout's own wrap point rarely land on the same pixel. Test
+  a window either side (e.g. breakpoint, breakpoint+50, breakpoint+100), not just the
+  exact value.
 - For large features, stage 3 fans out into per-slice tickets + concurrent worktrees;
   for small ones, a single branch is right — don't over-ceremony it.
