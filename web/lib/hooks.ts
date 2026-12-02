@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const DESKTOP_BREAKPOINT_QUERY = '(min-width: 768px)'
+const DESKTOP_BREAKPOINT_QUERY = '(min-width: 1024px)'
 
 // Pass a useState setter directly (e.g. `useCloseOnDesktop(setDrawerOpen)`) -
 // its identity is stable across renders, so the effect subscribes once.
