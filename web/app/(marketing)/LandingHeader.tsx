@@ -1,26 +1,19 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { Menu } from 'lucide-react'
 import { Wordmark } from '@/components/ui/Wordmark'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useAuth } from '@/lib/auth'
+import { useCloseOnDesktop } from '@/lib/hooks'
 import { LandingMobileDrawer } from './LandingMobileDrawer'
 
 export function LandingHeader() {
   const { user } = useAuth()
   const [drawerOpen, setDrawerOpen] = useState(false)
 
-  useEffect(() => {
-    const mql = window.matchMedia('(min-width: 768px)')
-    const onChange = (e: MediaQueryListEvent | MediaQueryList) => {
-      if (e.matches) setDrawerOpen(false)
-    }
-    onChange(mql)
-    mql.addEventListener('change', onChange)
-    return () => mql.removeEventListener('change', onChange)
-  }, [])
+  useCloseOnDesktop(setDrawerOpen)
 
   return (
     <header className="header">

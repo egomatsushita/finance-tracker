@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
 import Link from 'next/link'
+import { useEscapeToClose } from '@/lib/hooks'
 import type { User } from '@/lib/types'
 
 export function LandingMobileDrawer({
@@ -13,14 +13,7 @@ export function LandingMobileDrawer({
   onClose: () => void
   user: User | null
 }) {
-  useEffect(() => {
-    if (!isOpen) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [isOpen, onClose])
+  useEscapeToClose(isOpen, onClose)
 
   if (!isOpen) return null
 
