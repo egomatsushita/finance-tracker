@@ -36,14 +36,14 @@ export function TransactionsSkeleton() {
 export function AppShellSkeleton() {
   return (
     <div role="status" aria-label="Loading" className="flex min-h-screen bg-ground">
-      <div className="hidden w-64 flex-col gap-4 border-r border-muted-border bg-surface p-4 lg:flex">
+      <div className="hidden w-64 flex-col gap-4 border-r border-muted-border bg-surface p-4 nav-desktop:flex">
         <Skeleton announce={false} className="h-8 w-32" />
         <Skeleton announce={false} className="h-6 w-full" />
         <Skeleton announce={false} className="h-6 w-full" />
         <Skeleton announce={false} className="h-6 w-full" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex h-14 items-center border-b border-muted-border bg-surface px-4 lg:hidden">
+        <div className="flex h-14 items-center border-b border-muted-border bg-surface px-4 nav-desktop:hidden">
           <Skeleton announce={false} className="h-6 w-32" />
         </div>
         <div className="flex-1 p-6">

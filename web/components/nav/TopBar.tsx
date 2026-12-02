@@ -6,7 +6,7 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 export function TopBar({ isOpen, onToggle }: { isOpen: boolean; onToggle: () => void }) {
   return (
-    <div className="flex h-14 items-center justify-between border-b border-muted-border bg-surface px-4 lg:hidden">
+    <div className="flex h-14 items-center justify-between border-b border-muted-border bg-surface px-4 nav-desktop:hidden">
       <Wordmark className="text-base font-semibold tracking-tight text-ink" />
       <div className="flex items-center gap-1">
         <ThemeToggle />

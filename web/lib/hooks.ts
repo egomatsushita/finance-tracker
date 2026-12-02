@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 
+// Keep in sync with the nav-desktop custom variant in app/globals.css.
 const DESKTOP_BREAKPOINT_QUERY = '(min-width: 1024px)'
 
 // Pass a useState setter directly (e.g. `useCloseOnDesktop(setDrawerOpen)`) -
