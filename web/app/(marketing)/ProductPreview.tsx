@@ -31,6 +31,9 @@ export function ProductPreview() {
             ))}
           </aside>
           <div className="previewMain">
+            <div className="previewContextLabel" aria-hidden="true">
+              WORKSPACE / {PREVIEW_NAV[0]}
+            </div>
             <div className="previewHeader">
               <div className="previewMonth">{data.heading}</div>
               <div className="previewToggle" role="group" aria-label="Time range">
