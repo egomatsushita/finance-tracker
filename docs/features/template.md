@@ -1,6 +1,6 @@
 # Spec for <feature-name>
 
-branch: claude/feature/<feature-name>
+branch: FT-<n>_<feature-slug>
 
 ## Summary
 ...
@@ -18,6 +18,6 @@ branch: claude/feature/<feature-name>
 - ...
 
 ## Testing Guidelines
-Create a test file(s) in the ./tests for the new feature, and create meaningful tests for the following cases, without going too heavy:
+Write test file(s) for the new feature: pytest in `tests/` for backend, Vitest + RTL `*.test.tsx` beside the component for frontend. Create meaningful tests for the following cases, without going too heavy:
 - ...
 

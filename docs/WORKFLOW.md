@@ -13,7 +13,8 @@ grill-with-docs → spec → plan → implement → code-review → PR → retro
 1. **grill-with-docs** — `/grill-with-docs <idea>`. Relentless Q&A to pin down the
    feature, plus domain modeling (GLOSSARY/ADR only when a term or decision earns it).
    Highest-leverage stage: it catches wrong assumptions and prior art before any code.
-   **Gate:** shared understanding confirmed.
+   **Gate:** shared understanding confirmed. GLOSSARY/ADR edits stay uncommitted on
+   `main`; `/spec` carries them onto the feature branch.
 
 2. **spec** — `/spec <title> ticket: <id>` *(project skill)*. Writes
    `docs/features/<slug>/spec.md` (summary, requirements, edge cases, acceptance
