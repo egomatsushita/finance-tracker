@@ -66,7 +66,7 @@ export function TransactionsTable({ rows, sortDir, onToggleSort, onEdit, onDelet
                       type="button"
                       onClick={() => onEdit(row)}
                       aria-label={`Edit transaction from ${date}`}
-                      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-muted-text hover:text-ink"
+                      className="inline-flex h-11 w-9 cursor-pointer items-center justify-center text-muted-text hover:text-ink"
                     >
                       <Pencil size={16} aria-hidden="true" />
                     </button>
@@ -74,7 +74,7 @@ export function TransactionsTable({ rows, sortDir, onToggleSort, onEdit, onDelet
                       type="button"
                       onClick={() => onDelete(row)}
                       aria-label={`Delete transaction from ${date}`}
-                      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-muted-text hover:text-expense"
+                      className="inline-flex h-11 w-9 cursor-pointer items-center justify-center text-muted-text hover:text-expense"
                     >
                       <Trash2 size={16} aria-hidden="true" />
                     </button>
