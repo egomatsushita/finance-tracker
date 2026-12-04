@@ -54,7 +54,7 @@ export function TransactionFilters({ value, onChange, onAddClick }: TransactionF
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-muted-border bg-surface p-4 lg:flex-row lg:items-end lg:justify-between">
+    <div className="flex flex-col gap-4 rounded-2xl border border-muted-border bg-surface p-4 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
         <Select
           label="Kind"
@@ -86,7 +86,9 @@ export function TransactionFilters({ value, onChange, onAddClick }: TransactionF
           {dateError}
         </p>
       )}
-      <Button onClick={onAddClick}>Add transaction</Button>
+      <Button onClick={onAddClick} className="shrink-0 whitespace-nowrap lg:ml-auto">
+        Add transaction
+      </Button>
     </div>
   )
 }
