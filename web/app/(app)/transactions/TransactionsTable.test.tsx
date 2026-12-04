@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import type { Transaction } from '@/lib/types'
 import { TransactionsTable } from './TransactionsTable'
@@ -39,10 +39,11 @@ describe('TransactionsTable', () => {
         onDelete={vi.fn()}
       />,
     )
-    expect(screen.getByText('Groceries')).toBeInTheDocument()
-    expect(screen.getByText('Salary')).toBeInTheDocument()
-    expect(screen.getByText(/50\.00/)).toBeInTheDocument()
-    expect(screen.getByText(/1,000\.00/)).toBeInTheDocument()
+    const table = within(screen.getByRole('table'))
+    expect(table.getByText('Groceries')).toBeInTheDocument()
+    expect(table.getByText('Salary')).toBeInTheDocument()
+    expect(table.getByText(/50\.00/)).toBeInTheDocument()
+    expect(table.getByText(/1,000\.00/)).toBeInTheDocument()
   })
 
   it('toggles sort direction when the date header is clicked', async () => {
@@ -56,7 +57,7 @@ describe('TransactionsTable', () => {
         onDelete={vi.fn()}
       />,
     )
-    screen.getByRole('button', { name: /date/i }).click()
+    within(screen.getByRole('table')).getByRole('button', { name: /date/i }).click()
     expect(onToggleSort).toHaveBeenCalledTimes(1)
   })
 
@@ -66,10 +67,11 @@ describe('TransactionsTable', () => {
     render(
       <TransactionsTable rows={rows} sortDir="desc" onToggleSort={vi.fn()} onEdit={onEdit} onDelete={onDelete} />,
     )
-    screen.getAllByRole('button', { name: /edit/i })[0].click()
+    const table = within(screen.getByRole('table'))
+    table.getAllByRole('button', { name: /edit/i })[0].click()
     expect(onEdit).toHaveBeenCalledWith(rows[0])
 
-    screen.getAllByRole('button', { name: /delete/i })[0].click()
+    table.getAllByRole('button', { name: /delete/i })[0].click()
     expect(onDelete).toHaveBeenCalledWith(rows[0])
   })
 })
