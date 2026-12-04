@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { formatDate } from '@/lib/format'
 import type { Transaction } from '@/lib/types'
 import { TransactionsTable } from './TransactionsTable'
 
@@ -102,8 +103,8 @@ describe('TransactionsTable', () => {
     it('shows the date alone when there is no description', () => {
       renderTable()
       const card = within(screen.getByRole('list')).getAllByRole('listitem')[1]
+      expect(card).toHaveTextContent(formatDate(rows[1].transaction_date))
       expect(card).not.toHaveTextContent('·')
-      expect(card).not.toHaveTextContent('—')
     })
 
     it('calls onToggleSort from the mobile sort toggle', () => {

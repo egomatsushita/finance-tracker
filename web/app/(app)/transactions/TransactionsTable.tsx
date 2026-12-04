@@ -11,12 +11,13 @@ type TransactionsTableProps = {
   onDelete: (transaction: Transaction) => void
 }
 
-function SignedAmount({ transaction }: { transaction: Transaction }) {
+function SignedAmount({ transaction, className = '' }: { transaction: Transaction; className?: string }) {
+  const tone = transaction.kind === 'income' ? 'text-income' : 'text-expense'
   return (
-    <>
+    <span className={`font-mono ${tone} ${className}`}>
       {transaction.kind === 'income' ? '+' : '−'}
       {formatMoney(transaction.amount)}
-    </>
+    </span>
   )
 }
 
@@ -50,11 +51,7 @@ export function TransactionsTable({ rows, sortDir, onToggleSort, onEdit, onDelet
                     </span>
                     <span className="truncate text-sm">{formatCategoryLabel(row.category)}</span>
                   </span>
-                  <span
-                    className={`shrink-0 font-mono text-sm ${row.kind === 'income' ? 'text-income' : 'text-expense'}`}
-                  >
-                    <SignedAmount transaction={row} />
-                  </span>
+                  <SignedAmount transaction={row} className="shrink-0 text-sm" />
                 </div>
                 <div className="flex items-center justify-between gap-2 pl-10">
                   <span className="min-w-0 truncate text-xs text-muted-text">
@@ -66,7 +63,7 @@ export function TransactionsTable({ rows, sortDir, onToggleSort, onEdit, onDelet
                       type="button"
                       onClick={() => onEdit(row)}
                       aria-label={`Edit transaction from ${date}`}
-                      className="inline-flex h-11 w-9 cursor-pointer items-center justify-center text-muted-text hover:text-ink"
+                      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-muted-text hover:text-ink"
                     >
                       <Pencil size={16} aria-hidden="true" />
                     </button>
@@ -74,7 +71,7 @@ export function TransactionsTable({ rows, sortDir, onToggleSort, onEdit, onDelet
                       type="button"
                       onClick={() => onDelete(row)}
                       aria-label={`Delete transaction from ${date}`}
-                      className="inline-flex h-11 w-9 cursor-pointer items-center justify-center text-muted-text hover:text-expense"
+                      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-muted-text hover:text-expense"
                     >
                       <Trash2 size={16} aria-hidden="true" />
                     </button>
@@ -122,9 +119,7 @@ export function TransactionsTable({ rows, sortDir, onToggleSort, onEdit, onDelet
                     </span>
                   </td>
                   <td className="px-4 py-3 text-muted-text">{row.description ?? '—'}</td>
-                  <td
-                    className={`whitespace-nowrap px-4 py-3 text-right font-mono ${row.kind === 'income' ? 'text-income' : 'text-expense'}`}
-                  >
+                  <td className="whitespace-nowrap px-4 py-3 text-right">
                     <SignedAmount transaction={row} />
                   </td>
                   <td className="px-4 py-3">
