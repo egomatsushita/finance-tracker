@@ -50,5 +50,10 @@ grill-with-docs → spec → plan → implement → code-review → PR → retro
   the breakpoint and the layout's own wrap point rarely land on the same pixel. Test
   a window either side (e.g. breakpoint, breakpoint+50, breakpoint+100), not just the
   exact value.
+- **Verify layout overflow with a screenshot, not `scrollWidth`/`clientWidth` diffs.**
+  Those metrics are unreliable once a nested `overflow-x-auto` container is involved —
+  they can show a nonzero diff with no real user-facing overflow. Use `getBoundingClientRect`
+  on individual elements for the bulk of the diagnosis, but confirm the actual bug (and
+  the actual fix) with a screenshot before trusting the number.
 - For large features, stage 3 fans out into per-slice tickets + concurrent worktrees;
   for small ones, a single branch is right — don't over-ceremony it.
