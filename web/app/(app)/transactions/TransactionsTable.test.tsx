@@ -74,4 +74,54 @@ describe('TransactionsTable', () => {
     table.getAllByRole('button', { name: /delete/i })[0].click()
     expect(onDelete).toHaveBeenCalledWith(rows[0])
   })
+
+  describe('mobile card list', () => {
+    const renderTable = (overrides: Partial<React.ComponentProps<typeof TransactionsTable>> = {}) =>
+      render(
+        <TransactionsTable
+          rows={rows}
+          sortDir="desc"
+          onToggleSort={vi.fn()}
+          onEdit={vi.fn()}
+          onDelete={vi.fn()}
+          {...overrides}
+        />,
+      )
+
+    it('renders a card per transaction with category, signed amount and description', () => {
+      renderTable()
+      const cards = within(screen.getByRole('list')).getAllByRole('listitem')
+      expect(cards).toHaveLength(2)
+      expect(within(cards[0]).getByText('Groceries')).toBeInTheDocument()
+      expect(within(cards[0]).getByText(/−.*50\.00/)).toBeInTheDocument()
+      expect(within(cards[0]).getByText(/Weekly shop/)).toBeInTheDocument()
+      expect(within(cards[1]).getByText('Salary')).toBeInTheDocument()
+      expect(within(cards[1]).getByText(/\+.*1,000\.00/)).toBeInTheDocument()
+    })
+
+    it('shows the date alone when there is no description', () => {
+      renderTable()
+      const card = within(screen.getByRole('list')).getAllByRole('listitem')[1]
+      expect(card).not.toHaveTextContent('·')
+      expect(card).not.toHaveTextContent('—')
+    })
+
+    it('calls onToggleSort from the mobile sort toggle', () => {
+      const onToggleSort = vi.fn()
+      renderTable({ onToggleSort })
+      screen.getByRole('button', { name: /sort by date/i }).click()
+      expect(onToggleSort).toHaveBeenCalledTimes(1)
+    })
+
+    it('calls onEdit and onDelete with the card transaction', () => {
+      const onEdit = vi.fn()
+      const onDelete = vi.fn()
+      renderTable({ onEdit, onDelete })
+      const card = within(screen.getByRole('list')).getAllByRole('listitem')[1]
+      within(card).getByRole('button', { name: /edit/i }).click()
+      expect(onEdit).toHaveBeenCalledWith(rows[1])
+      within(card).getByRole('button', { name: /delete/i }).click()
+      expect(onDelete).toHaveBeenCalledWith(rows[1])
+    })
+  })
 })
