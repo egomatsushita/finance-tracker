@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { formatDate } from '@/lib/format'
 import type { Transaction } from '@/lib/types'
 import { TransactionsTable } from './TransactionsTable'
 
@@ -39,10 +40,11 @@ describe('TransactionsTable', () => {
         onDelete={vi.fn()}
       />,
     )
-    expect(screen.getByText('Groceries')).toBeInTheDocument()
-    expect(screen.getByText('Salary')).toBeInTheDocument()
-    expect(screen.getByText(/50\.00/)).toBeInTheDocument()
-    expect(screen.getByText(/1,000\.00/)).toBeInTheDocument()
+    const table = within(screen.getByRole('table'))
+    expect(table.getByText('Groceries')).toBeInTheDocument()
+    expect(table.getByText('Salary')).toBeInTheDocument()
+    expect(table.getByText(/50\.00/)).toBeInTheDocument()
+    expect(table.getByText(/1,000\.00/)).toBeInTheDocument()
   })
 
   it('toggles sort direction when the date header is clicked', async () => {
@@ -56,7 +58,7 @@ describe('TransactionsTable', () => {
         onDelete={vi.fn()}
       />,
     )
-    screen.getByRole('button', { name: /date/i }).click()
+    within(screen.getByRole('table')).getByRole('button', { name: /date/i }).click()
     expect(onToggleSort).toHaveBeenCalledTimes(1)
   })
 
@@ -66,10 +68,61 @@ describe('TransactionsTable', () => {
     render(
       <TransactionsTable rows={rows} sortDir="desc" onToggleSort={vi.fn()} onEdit={onEdit} onDelete={onDelete} />,
     )
-    screen.getAllByRole('button', { name: /edit/i })[0].click()
+    const table = within(screen.getByRole('table'))
+    table.getAllByRole('button', { name: /edit/i })[0].click()
     expect(onEdit).toHaveBeenCalledWith(rows[0])
 
-    screen.getAllByRole('button', { name: /delete/i })[0].click()
+    table.getAllByRole('button', { name: /delete/i })[0].click()
     expect(onDelete).toHaveBeenCalledWith(rows[0])
+  })
+
+  describe('mobile card list', () => {
+    const renderTable = (overrides: Partial<React.ComponentProps<typeof TransactionsTable>> = {}) =>
+      render(
+        <TransactionsTable
+          rows={rows}
+          sortDir="desc"
+          onToggleSort={vi.fn()}
+          onEdit={vi.fn()}
+          onDelete={vi.fn()}
+          {...overrides}
+        />,
+      )
+
+    it('renders a card per transaction with category, signed amount and description', () => {
+      renderTable()
+      const cards = within(screen.getByRole('list')).getAllByRole('listitem')
+      expect(cards).toHaveLength(2)
+      expect(within(cards[0]).getByText('Groceries')).toBeInTheDocument()
+      expect(within(cards[0]).getByText(/−.*50\.00/)).toBeInTheDocument()
+      expect(within(cards[0]).getByText(/Weekly shop/)).toBeInTheDocument()
+      expect(within(cards[1]).getByText('Salary')).toBeInTheDocument()
+      expect(within(cards[1]).getByText(/\+.*1,000\.00/)).toBeInTheDocument()
+    })
+
+    it('shows the date alone when there is no description', () => {
+      renderTable()
+      const card = within(screen.getByRole('list')).getAllByRole('listitem')[1]
+      expect(card).toHaveTextContent(formatDate(rows[1].transaction_date))
+      expect(card).not.toHaveTextContent('·')
+    })
+
+    it('calls onToggleSort from the mobile sort toggle', () => {
+      const onToggleSort = vi.fn()
+      renderTable({ onToggleSort })
+      screen.getByRole('button', { name: /sort by date/i }).click()
+      expect(onToggleSort).toHaveBeenCalledTimes(1)
+    })
+
+    it('calls onEdit and onDelete with the card transaction', () => {
+      const onEdit = vi.fn()
+      const onDelete = vi.fn()
+      renderTable({ onEdit, onDelete })
+      const card = within(screen.getByRole('list')).getAllByRole('listitem')[1]
+      within(card).getByRole('button', { name: /edit/i }).click()
+      expect(onEdit).toHaveBeenCalledWith(rows[1])
+      within(card).getByRole('button', { name: /delete/i }).click()
+      expect(onDelete).toHaveBeenCalledWith(rows[1])
+    })
   })
 })

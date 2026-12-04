@@ -13,6 +13,8 @@ User input: $ARGUMENTS
 
 Check the current Git branch, and abort if there are any uncommitted, unstaged, or untracked files. Tell the user to commit or stash changes before proceeding.
 
+Exception: changes limited to `GLOSSARY.md` and `docs/adr/` are expected (`/grill-with-docs` writes them before this skill runs). Ignore them and carry them onto the new branch; they are committed with the spec and plan.
+
 ## Step 2. Parse the arguments
 
 From `$ARGUMENTS`, extract:
