@@ -21,10 +21,10 @@ Compose is a shared "clone and run" path, not a dev loop, so `web` is a self-con
 - Rename the service `app` → `api`. Nothing else changes in it.
 - Add `web`:
   - `build: ./web`, `ports: "3000:3000"`, `depends_on: [api]`.
-  - `environment: NEXT_PUBLIC_API_URL: http://localhost:8000` (browser-reachable). Add a comment that Server Components fetching would need a server-only `http://api:8000`.
+  - `environment: NEXT_PUBLIC_API_URL: http://localhost:8000` (browser-reachable), with a one-line comment that it must be browser-reachable (not `api:8000`).
 
 ### `.github/workflows/ci.yml`
-Add a `docker-build-web` job ("Docker build (web)") that runs `docker build -t finance-tracker-web:ci web`. The existing `docker-build` job keeps its name, so any required-check settings still match.
+Add a `docker-build-web` job ("Docker build (web)") that runs `docker build -t finance-tracker-web:ci web`. Rename the existing `docker-build` job to `docker-build-api` ("Docker build (API)", image `finance-tracker-api:ci`) so the two match. `main` has no branch protection, so no required check depends on the old name.
 
 ### `README.md` — "Running with Docker"
 - Command: `docker compose up --build`. Say that it starts the API on 8000 and the web app on 3000.

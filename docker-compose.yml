@@ -19,7 +19,5 @@ services:
     depends_on:
       - api
     environment:
-      # Pages fetch from the browser, so this must be browser-reachable.
-      # If a Server Component ever fetches, it needs a server-only
-      # http://api:8000 instead.
+      # Fetched from the browser, so it must be browser-reachable (not api:8000).
       NEXT_PUBLIC_API_URL: http://localhost:8000

@@ -11,14 +11,14 @@ branch: FT-52_web-in-docker-compose
 - `web` has no bind mount. The source is copied into the image and dependencies are installed in the image. Code changes are picked up with `docker compose up --build`.
 - The `web` image uses Node 24 to match CI.
 - The browser reaches the API at `http://localhost:8000`, so `NEXT_PUBLIC_API_URL` inside the `web` container is `http://localhost:8000`, not `http://api:8000`. Compose sets it inline with `environment:`, with no `env_file`, so a fresh clone needs no `web/.env.local`.
-- CI gets a job that builds `web/Dockerfile`, like the existing backend `docker-build` job.
+- CI gets a job that builds `web/Dockerfile`. The existing backend job is renamed to `docker-build-api` so the two are named alike.
 - The README "Running with Docker" section covers both services, and the root `CLAUDE.md` layout line says compose runs the API and web.
 
 ## Possible Edge Cases
 - A host `web/node_modules` (macOS) or `.next` must not be copied into the image. The image installs its own Linux dependencies.
 - `web/.env.local` must not be copied into the image.
 - `web` starts before the API is ready. Pages fetch client-side, so the only effect is failed requests until the API is up, not a crash.
-- Server Components that fetch would need a server-only URL (`http://api:8000`). No page does this today. Out of scope, but note it in the compose file.
+- Server Components that fetch would need a server-only URL (`http://api:8000`). No page does this today, so it's out of scope.
 - Auth cookies and CORS: the browser still sees `localhost:3000` and `localhost:8000`, and the API's `cors_origins` default is `http://localhost:3000`. No changes are expected.
 - An old `app` container from before the rename is left behind as an orphan.
 
