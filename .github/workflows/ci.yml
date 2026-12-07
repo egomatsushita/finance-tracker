@@ -54,9 +54,16 @@ jobs:
       - run: npm run test
       - run: npm run build
 
-  docker-build:
-    name: Docker build
+  docker-build-api:
+    name: Docker build (API)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t finance-tracker:ci api
+      - run: docker build -t finance-tracker-api:ci api
+
+  docker-build-web:
+    name: Docker build (web)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t finance-tracker-web:ci web

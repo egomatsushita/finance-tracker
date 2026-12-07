@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `api/` — FastAPI backend (uv, SQLAlchemy, Alembic). Rules in `api/CLAUDE.md`.
 - `web/` — Next.js frontend. Rules in `web/CLAUDE.md`.
-- `docker-compose.yml` — runs the API from the repo root (`docker compose up`); reads `api/.env`.
+- `docker-compose.yml` — runs the API and web from the repo root (`docker compose up --build`); the API reads `api/.env`.
 
 ## Coding Preferences
 
