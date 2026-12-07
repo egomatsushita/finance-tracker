@@ -1,11 +1,11 @@
 services:
   app:
-    build: .
+    build: ./api
     ports:
       - "8000:8000"
     volumes:
-      - .:/app
-    env_file: .env
+      - ./api:/app
+    env_file: api/.env
     environment:
       UVICORN_HOST: 0.0.0.0
       UV_PROJECT_ENVIRONMENT: /opt/venv
