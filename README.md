@@ -2,10 +2,12 @@
 
 A full-stack personal finance tracker, built to learn FastAPI/Pydantic and Next.js. Tracks income, expenses, and budgets behind a public marketing site, auth flow, and dashboard.
 
-- **`app/`** — a RESTful API using modern async Python patterns and a Router &rarr; Service &rarr; Repository architecture.
+- **`api/`** — a RESTful API using modern async Python patterns and a Router &rarr; Service &rarr; Repository architecture.
 - **`web/`** — a Next.js (App Router, TypeScript, Tailwind v4) frontend with a marketing landing page, signup/login, a transactions dashboard, and a profile page. See [`web/README.md`](web/README.md) for frontend-specific setup.
 
 ## Backend Setup & Installation
+
+All backend commands run from the `api/` directory.
 
 ### Prerequisites
 
@@ -18,7 +20,7 @@ A full-stack personal finance tracker, built to learn FastAPI/Pydantic and Next.
 
    ```bash
    git clone https://github.com/egomatsushita/finance-tracker.git
-   cd finance-tracker
+   cd finance-tracker/api
    ```
 
 2. **Install dependencies**
@@ -33,7 +35,7 @@ A full-stack personal finance tracker, built to learn FastAPI/Pydantic and Next.
    cp .env.example .env
    ```
 
-   Open `.env` and fill in the required values: `SECRET_KEY` and `DATABASE_URL`
+   Open `api/.env` and fill in the required values: `SECRET_KEY` and `DATABASE_URL`
 
    ```bash
    # generate a secure secret key
@@ -75,13 +77,15 @@ Seed users are created automatically during migration to provide a full app expe
 
 1. **Set up environment variables**
 
+   From the repo root:
+
    ```bash
-   cp .env.example .env
+   cp api/.env.example api/.env
    ```
 
-   Open `.env` and fill in the required values: `SECRET_KEY` and `DATABASE_URL`
+   Open `api/.env` and fill in the required values: `SECRET_KEY` and `DATABASE_URL`
 
-2. **Start the server**
+2. **Start the server** (from the repo root)
 
    ```bash
    docker compose up
