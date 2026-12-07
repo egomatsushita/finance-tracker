@@ -85,23 +85,27 @@ Seed users are created automatically during migration to provide a full app expe
 
    Open `api/.env` and fill in the required values: `SECRET_KEY` and `DATABASE_URL`
 
-2. **Start the server** (from the repo root)
+2. **Start the stack** (from the repo root)
 
    ```bash
-   docker compose up
+   docker compose up --build
    ```
 
-   Migrations run automatically on startup. The API will be available at `http://localhost:8000`.
-   Interactive docs at `http://localhost:8000/redoc`.
-   Interactive docs with "Try it out" at `http://localhost:8000/docs`.
+   Migrations run automatically on startup.
+   - API: `http://localhost:8000` (interactive docs at `/docs` and `/redoc`)
+   - Web: `http://localhost:3000`
 
-Source code changes on the host are reflected immediately via hot-reload — no rebuild needed.
+   The web app needs no env file; compose sets `NEXT_PUBLIC_API_URL` itself.
+
+The API hot-reloads from the host. The web app is built into its image, so rebuild with `docker compose up --build` to pick up changes. For day-to-day development, run both natively (see below).
+
+If you ran an older version of this stack, add `--remove-orphans` to clear the old `app` container.
 
 ## Frontend Setup & Installation
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 24
 - A running backend (see above) — the frontend calls it directly, no API gateway
 
 ### Installation
