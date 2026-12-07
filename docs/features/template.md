@@ -18,6 +18,6 @@ branch: FT-<n>_<feature-slug>
 - ...
 
 ## Testing Guidelines
-Write test file(s) for the new feature: pytest in `tests/` for backend, Vitest + RTL `*.test.tsx` beside the component for frontend. Create meaningful tests for the following cases, without going too heavy:
+Write test file(s) for the new feature: pytest in `api/tests/` for backend, Vitest + RTL `*.test.tsx` beside the component for frontend. Create meaningful tests for the following cases, without going too heavy:
 - ...
 

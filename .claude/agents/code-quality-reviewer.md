@@ -91,7 +91,7 @@ Structure your review as follows:
 - [ ] Input validation present and sufficient
 - [ ] Authorization checks correct for role model
 - [ ] No `HTTPException` raised in services or repositories
-- [ ] Domain exceptions used from `app/errors/`
+- [ ] Domain exceptions used from `api/app/errors/`
 - [ ] Docstrings follow description / Args / Returns / Raises format
 - [ ] Layer boundaries respected
 - [ ] Naming is clear and consistent

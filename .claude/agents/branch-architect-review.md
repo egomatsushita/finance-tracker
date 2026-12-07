@@ -26,7 +26,7 @@ You conduct architectural reviews by analyzing the full branch diff (`git diff m
 ### 1. Layer Boundary Violations
 Check for logic bleeding across layers:
 - Business logic or `HTTPException` in repositories
-- `HTTPException` raised in services (should be domain exceptions from `app/errors/`)
+- `HTTPException` raised in services (should be domain exceptions from `api/app/errors/`)
 - Direct DB access (SQLAlchemy sessions, queries) in routers or services
 - HTTP response concerns (status codes, response models) leaking into services
 
@@ -35,7 +35,7 @@ Assess whether the branch's design is internally consistent:
 - Do new patterns introduced in this branch conflict with existing patterns in the codebase?
 - Are new services/repos/routers structured consistently with existing ones?
 - Is the DI flow (`SessionDep` → `get_service_dep()` → router handler) followed for all new endpoints?
-- Are domain exceptions properly defined in `app/errors/` and registered in `exception_handlers.py`?
+- Are domain exceptions properly defined in `api/app/errors/` and registered in `exception_handlers.py`?
 
 ### 3. Cross-File Duplication
 Identify logic, schemas, or utilities duplicated across multiple new or modified files:
